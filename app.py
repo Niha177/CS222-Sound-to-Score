@@ -28,7 +28,7 @@ def main():
     score = converter.parse("./MIDI output/C Major_basic_pitch.mid") # all basic pitch outputs end with _basic_pitch by default
 
     # write a file
-    score.write("musicxml", fp="C Major.musicxml")
+    score.write("musicxml", fp="./Sheet Music/C Major.musicxml")
 
     # Open and display the file as standard sheet music
     score.show()
