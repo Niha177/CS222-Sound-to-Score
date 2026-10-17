@@ -1,4 +1,6 @@
-# AI-Assisted Project Proposal
+# CS 222 Sound to Score
+
+Team Members: Niharika Battarusetty, Pranet Kumar, Brianna Sanchez Prats
 
 ### From Audio to Sheet Music
 
