@@ -14,20 +14,20 @@ def main():
 
     # convert audio to MIDI - this pauses the program, we don't need to timer for music21
     predict_and_save(
-        audio_path_list=[f"Samples/{file_path}.mp3"],
+        audio_path_list=[f"Samples/{file_path}"],
         output_directory="./MIDI output",              
         save_midi=True,                
-        sonify_midi=False,             # also render the MIDI to a .wav so you can listen to it - False
+        sonify_midi=False,             # render the MIDI a a .wav - False
         save_model_outputs=False,      # save raw model activations as .npz (for debugging) - False
         save_notes=False,              # save the note events as a .csv - False
         model_or_model_path=ICASSP_2022_MODEL_PATH,    # which model to use
-
+        midi_tempo=130,
         # These settings were suggested by Claude for the Electric Piano I used
-        onset_threshold=0.5,          # confidence needed to start a note (higher = fewer false notes)
-        frame_threshold=0.3,          # confidence needed to keep a note sounding (higher = shorter/fewer notes)
-        minimum_note_length=250,       # drop notes shorter than this, in ms (kills ghost notes)
-        minimum_frequency=80,         # ignore anything below this pitch, in Hz
-        maximum_frequency=250,         # ignore anything above this pitch, in Hz
+        onset_threshold=0.55,          # confidence needed to start a note (higher = fewer false notes)
+        frame_threshold=0.35,          # confidence needed to keep a note sounding (higher = shorter/fewer notes)
+        minimum_note_length=70,       # drop notes shorter than this, in ms (kills ghost notes)
+        minimum_frequency=250,         # ignore anything below this pitch, in Hz
+        maximum_frequency=4200,         # ignore anything above this pitch, in Hz
         melodia_trick=False,           # disable the extra post-processing that can add harmonic notes
     )
 
@@ -69,10 +69,13 @@ ideally with an optional user-selectable range, will give cleaner results at the
     # Convert MIDI to MusicXML
 
     # Parse and load the MIDI file into a Stream object
-    score = converter.parse(f"./MIDI output/{file_path}_basic_pitch.mid") # all basic pitch outputs end with _basic_pitch by default
+    file_name = file_path[:-4]      # Remove the .wav / .mp3 extension
+    score = converter.parse(f"./MIDI output/{file_name}_basic_pitch.mid") # all basic pitch outputs end with _basic_pitch by default
+
+    # We should add instrument specification later
 
     # write a file
-    score.write("musicxml", fp=f"./Sheet Music/{file_path}.musicxml")
+    score.write("musicxml", fp=f"./Sheet Music/{file_name}.musicxml")
 
     # Open and display the file as standard sheet music
     score.show()
