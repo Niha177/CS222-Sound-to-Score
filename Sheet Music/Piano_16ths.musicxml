@@ -5,7 +5,7 @@
   <identification>
     <creator type="composer">Music21</creator>
     <encoding>
-      <encoding-date>2026-10-21</encoding-date>
+      <encoding-date>2026-11-01</encoding-date>
       <software>music21 v.10.5.0</software>
       <supports element="beam" type="yes" />
       <supports element="stem" type="yes" />
@@ -19,21 +19,21 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="Paaa74d59261a4f33b320506726a92051">
+    <score-part id="P4d6721e09a88659f266f5f979d417dd2">
       <part-name>Electric Piano</part-name>
       <part-abbreviation>E.Pno</part-abbreviation>
-      <score-instrument id="I0abbec442416fcfa3203643a2d663609">
+      <score-instrument id="Ic3db46cff57cda506568ddc6cb85f74b">
         <instrument-name>Electric Piano</instrument-name>
         <instrument-abbreviation>E.Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I0abbec442416fcfa3203643a2d663609">
+      <midi-instrument id="Ic3db46cff57cda506568ddc6cb85f74b">
         <midi-channel>1</midi-channel>
         <midi-program>5</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="Paaa74d59261a4f33b320506726a92051">
+  <part id="P4d6721e09a88659f266f5f979d417dd2">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -58,21 +58,10 @@
       </direction>
       <note>
         <rest />
-        <duration>5040</duration>
+        <duration>7560</duration>
         <voice>1</voice>
         <type>eighth</type>
-      </note>
-      <note dynamics="100.00">
-        <pitch>
-          <step>F</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>2520</duration>
-        <voice>1</voice>
-        <type>16th</type>
-        <stem>up</stem>
-        <beam number="1">begin</beam>
-        <beam number="2">forward hook</beam>
+        <dot />
       </note>
       <note dynamics="86.67">
         <pitch>
@@ -82,8 +71,6 @@
         <duration>5040</duration>
         <voice>1</voice>
         <type>eighth</type>
-        <stem>up</stem>
-        <beam number="1">end</beam>
       </note>
       <note>
         <rest />
@@ -100,28 +87,17 @@
         <voice>1</voice>
         <type>eighth</type>
       </note>
-      <note dynamics="101.11">
+      <note dynamics="98.89">
         <pitch>
           <step>F</step>
           <octave>4</octave>
         </pitch>
-        <duration>5040</duration>
+        <duration>7560</duration>
         <voice>1</voice>
         <type>eighth</type>
+        <dot />
         <stem>up</stem>
         <beam number="1">begin</beam>
-      </note>
-      <note dynamics="95.56">
-        <pitch>
-          <step>F</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>2520</duration>
-        <voice>1</voice>
-        <type>16th</type>
-        <stem>up</stem>
-        <beam number="1">continue</beam>
-        <beam number="2">forward hook</beam>
       </note>
       <note dynamics="87.78">
         <pitch>
@@ -207,23 +183,12 @@
           <step>F</step>
           <octave>4</octave>
         </pitch>
-        <duration>5040</duration>
+        <duration>7560</duration>
         <voice>1</voice>
         <type>eighth</type>
+        <dot />
         <stem>up</stem>
         <beam number="1">begin</beam>
-      </note>
-      <note dynamics="101.11">
-        <pitch>
-          <step>F</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>2520</duration>
-        <voice>1</voice>
-        <type>16th</type>
-        <stem>up</stem>
-        <beam number="1">continue</beam>
-        <beam number="2">forward hook</beam>
       </note>
       <note dynamics="85.56">
         <pitch>
@@ -262,18 +227,14 @@
         <type>quarter</type>
         <dot />
       </note>
-      <note dynamics="75.56">
+      <note dynamics="74.44">
         <pitch>
-          <step>F</step>
-          <octave>4</octave>
+          <step>A</step>
+          <octave>2</octave>
         </pitch>
         <duration>10080</duration>
-        <tie type="start" />
         <voice>1</voice>
         <type>quarter</type>
-        <notations>
-          <tied type="start" />
-        </notations>
       </note>
       <backup>
         <duration>40320</duration>
@@ -295,15 +256,23 @@
       </note>
       <note>
         <rest />
-        <duration>20160</duration>
+        <duration>15120</duration>
         <voice>2</voice>
-        <type>half</type>
+        <type>quarter</type>
+        <dot />
       </note>
-      <note>
-        <rest />
-        <duration>5040</duration>
+      <note dynamics="75.56">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>10080</duration>
+        <tie type="start" />
         <voice>2</voice>
-        <type>eighth</type>
+        <type>quarter</type>
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
     </measure>
     <!--========================= Measure 3 ==========================-->

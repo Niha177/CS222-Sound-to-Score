@@ -5,7 +5,7 @@
   <identification>
     <creator type="composer">Music21</creator>
     <encoding>
-      <encoding-date>2026-10-13</encoding-date>
+      <encoding-date>2026-11-01</encoding-date>
       <software>music21 v.10.5.0</software>
       <supports element="beam" type="yes" />
       <supports element="stem" type="yes" />
@@ -19,21 +19,21 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P694576f4a035f5ca3c91714521c01dfe">
+    <score-part id="Pea03e728766652a05ce32113eb19381f">
       <part-name>Electric Piano</part-name>
       <part-abbreviation>E.Pno</part-abbreviation>
-      <score-instrument id="I7e51023c563f93f081892d020cff17f0">
+      <score-instrument id="Ic64317eec04cd9cafe34bc4f7837f2f7">
         <instrument-name>Electric Piano</instrument-name>
         <instrument-abbreviation>E.Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I7e51023c563f93f081892d020cff17f0">
+      <midi-instrument id="Ic64317eec04cd9cafe34bc4f7837f2f7">
         <midi-channel>1</midi-channel>
         <midi-program>5</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P694576f4a035f5ca3c91714521c01dfe">
+  <part id="Pea03e728766652a05ce32113eb19381f">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -91,7 +91,7 @@
     </measure>
     <!--========================= Measure 2 ==========================-->
     <measure implicit="no" number="2">
-      <note dynamics="107.78">
+      <note dynamics="110.00">
         <pitch>
           <step>G</step>
           <octave>3</octave>
