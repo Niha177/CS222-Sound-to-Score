@@ -5,11 +5,32 @@ export default function App() {
 
   // Placeholder until the Flask API is ready.
   // Later this will send the file to the server.
-  function handleConvert(file) {
+   async function handleConvert(file) {
 
     console.log("Ready to convert:", file.name);
 
     alert(`"${file.name}" is ready. Conversion will be connected to the server soon.`);
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try{
+      const response = await fetch("http://127.0.0.1:5000/convert", {method: "POST", body: formData,}
+
+      );
+
+      const data = await response.json();
+
+      if(!response.ok){
+        throw new Error(data.error || "Upload failed")
+      }
+
+      alert(data.message);
+    }
+    catch(error){
+      console.error("Upload error:", error);
+      alert(error.message);
+    }
   }
 
 

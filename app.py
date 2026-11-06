@@ -5,6 +5,7 @@ from basic_pitch import ICASSP_2022_MODEL_PATH
 from music21 import converter, note, chord
 
 app = Flask(__name__)
+CORS(app)               #allow requests
 
 # default note lengths are as per 120 BM 
 PRESETS = {
@@ -23,8 +24,20 @@ PRESETS = {
     "default": {"onset_threshold": 0.8, "frame_threshold": 0.6,
                 "minimum_frequency": None, "maximum_frequency": None}
 }
+#Flask route
+@app.route("/convert", methods = ["POST"])   # for the home page
+def file_upload():
+    if "file" not in request.files:
+        return jsonify({"error": "No file uploaded"}), 400          #Handles mismatch of field name in HTTP request
 
-# @app.route("/")   # for the home page - @TODO
+    file = request.files["file"]                                    #Saves uploaded file to variable name file
+    if not file.filename or not file.filename.lower().endswith(".wav"):
+        return jsonify({"error": "Please upload a WAV file"}), 400. #Handles invalid file type
+
+    file.save("Samples/test.wav")                                   #Replace to handle multiple saves later
+
+    return jsonify({"message": "Upload complete!"})                 #Confirms successful upload
+
 def main():
     # @TODO get audio file from frontend
     
@@ -78,4 +91,7 @@ def main():
     # Open and display the file as standard sheet music
     score.show()
 
-main()
+if __name__ == "__main__":              #If app.py is running
+    app.run(debug = True, port = 5000)  #Start Flask server
+
+#main()
