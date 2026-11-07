@@ -1,0 +1,4 @@
+Flask
+Flask-Cors
+basic-pitch
+music21

@@ -1,11 +1,19 @@
-from flask import Flask, jsonify, request, session, make_response
+from pathlib import Path
+
+from flask import Flask, jsonify, request
 from flask_cors import CORS     # for connecting to react
 from basic_pitch.inference import predict_and_save
 from basic_pitch import ICASSP_2022_MODEL_PATH
-from music21 import converter, note, chord
+from music21 import converter
+from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 CORS(app)               #allow requests
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+SAMPLES_DIRECTORY = PROJECT_ROOT / "Samples"
+MIDI_DIRECTORY = PROJECT_ROOT / "MIDI output"
+SHEET_MUSIC_DIRECTORY = PROJECT_ROOT / "Sheet Music"
 
 # default note lengths are as per 120 BM 
 PRESETS = {
@@ -24,50 +32,26 @@ PRESETS = {
     "default": {"onset_threshold": 0.8, "frame_threshold": 0.6,
                 "minimum_frequency": None, "maximum_frequency": None}
 }
-#Flask route
-@app.route("/convert", methods = ["POST"])   # for the home page
-def file_upload():
-    if "file" not in request.files:
-        return jsonify({"error": "No file uploaded"}), 400          #Handles mismatch of field name in HTTP request
-
-    file = request.files["file"]                                    #Saves uploaded file to variable name file
-    if not file.filename or not file.filename.lower().endswith(".wav"):
-        return jsonify({"error": "Please upload a WAV file"}), 400. #Handles invalid file type
-
-    file.save("Samples/test.wav")                                   #Replace to handle multiple saves later
-
-    return jsonify({"message": "Upload complete!"})                 #Confirms successful upload
-
-def main():
-    # @TODO get audio file from frontend
-    
-    file_path = input("Enter the file path: ")
-    instrument = input("Enter the instrument: ").strip().lower()
-    TEMPO = float(input("Enter the tempo: "))
-
-    if (instrument in PRESETS.keys()):
-        values = PRESETS[instrument]
-    else:
-        values = PRESETS["default"]
+def convert_to_sheet_music(file_path, instrument="default", tempo=120):
+    values = PRESETS.get(instrument, PRESETS["default"])
     ONSET_THRESHOLD = values["onset_threshold"]
     FRAME_THRESHOLD = values["frame_threshold"]
     MIN_FREQ = values["minimum_frequency"]
     MAX_FREQ = values["maximum_frequency"]
-    MIN_NOTE_LEN = 75 * (120 / TEMPO)
+    MIN_NOTE_LEN = 75 * (120 / tempo)
     # Go down till 16th triplets. 75 ms is the default for 120 BPM
 
-    
 
     # convert audio to MIDI. This pauses the program, we don't need a timer for music21
     predict_and_save(
-        audio_path_list=[f"Samples/{file_path}"],
-        output_directory="./MIDI output",              
+        audio_path_list=[str(file_path)],
+        output_directory=str(MIDI_DIRECTORY),
         save_midi=True,                
         sonify_midi=False,             # render the MIDI a a .wav - False
         save_model_outputs=False,      # save raw model activations as .npz (for debugging) - False
         save_notes=False,              # save the note events as a .csv - False
         model_or_model_path=ICASSP_2022_MODEL_PATH,    # which model to use
-        midi_tempo=TEMPO,
+        midi_tempo=tempo,
         onset_threshold=ONSET_THRESHOLD,          # confidence needed to start a note (higher = fewer false notes)
         frame_threshold=FRAME_THRESHOLD,          # confidence needed to keep a note sounding (higher = shorter/fewer notes)
         minimum_frequency=MIN_FREQ,               # ignore anything below this pitch, in Hz
@@ -80,18 +64,46 @@ def main():
     # Convert MIDI to MusicXML
 
     # Parse and load the MIDI file into a Stream object
-    file_name = file_path[:-4]      # Remove the .wav / .mp3 extension
-    score = converter.parse(f"./MIDI output/{file_name}_basic_pitch.mid") # all basic pitch outputs end with _basic_pitch by default
+    file_name = file_path.stem
+    score = converter.parse(str(MIDI_DIRECTORY / f"{file_name}_basic_pitch.mid"))
 
     # We should add instrument specification later
 
     # write a file
-    score.write("musicxml", fp=f"./Sheet Music/{file_name}.musicxml")
+    sheet_music_path = SHEET_MUSIC_DIRECTORY / f"{file_name}.musicxml"
+    score.write("musicxml", fp=str(sheet_music_path))
+    return sheet_music_path
 
-    # Open and display the file as standard sheet music
-    score.show()
 
-if __name__ == "__main__":              #If app.py is running
-    app.run(debug = True, port = 5000)  #Start Flask server
+@app.route("/convert", methods=["POST"])
+def file_upload():
+    if "file" not in request.files:
+        return jsonify({"error": "No file uploaded"}), 400
 
-#main()
+    uploaded_file = request.files["file"]
+    if not uploaded_file.filename or not uploaded_file.filename.lower().endswith(".wav"):
+        return jsonify({"error": "Please upload a WAV file"}), 400
+
+    filename = secure_filename(uploaded_file.filename)
+    if not filename:
+        return jsonify({"error": "Invalid filename"}), 400
+
+    SAMPLES_DIRECTORY.mkdir(exist_ok=True)
+    uploaded_file_path = SAMPLES_DIRECTORY / filename
+    uploaded_file.save(str(uploaded_file_path))
+
+    try:
+        sheet_music_path = convert_to_sheet_music(uploaded_file_path)
+        #   Do something with this
+    except Exception as error:
+        app.logger.exception("Could not convert %s", filename)
+        return jsonify({"error": f"Conversion failed: {error}"}), 500
+
+    return jsonify({
+        "message": "Conversion complete!",
+        "uploaded_file": str(uploaded_file_path.relative_to(PROJECT_ROOT)),
+        "sheet_music_file": str(sheet_music_path.relative_to(PROJECT_ROOT)),
+    })
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=5001, debug=False)

@@ -49,6 +49,8 @@ export default function WavUploader({ onConvert }) {
 
   const [error, setError] = useState(null);
 
+  const [isConverting, setIsConverting] = useState(false);
+
   //for the drag and drop file effect
   const [isDragging, setIsDragging] = useState(false);
 
@@ -156,10 +158,21 @@ export default function WavUploader({ onConvert }) {
   }
 
 
-  function handleConvert() {
+  async function handleConvert() {
 
-    if (file && onConvert) {
-      onConvert(file);
+    if (!file || !onConvert) {
+      return;
+    }
+
+    setIsConverting(true);
+    setError(null);
+
+    try {
+      await onConvert(file);
+    } catch (conversionError) {
+      setError(conversionError.message || "Conversion failed.");
+    } finally {
+      setIsConverting(false);
     }
   }
 
@@ -238,6 +251,7 @@ export default function WavUploader({ onConvert }) {
             <button
               className="button button--secondary"
               onClick={handleClear}
+              disabled={isConverting}
             >
               Choose a different file
             </button>
@@ -245,8 +259,9 @@ export default function WavUploader({ onConvert }) {
             <button
               className="button button--primary"
               onClick={handleConvert}
+              disabled={isConverting}
             >
-              Convert to sheet music
+              {isConverting ? "Converting..." : "Convert to sheet music"}
             </button>
           </div>
 
