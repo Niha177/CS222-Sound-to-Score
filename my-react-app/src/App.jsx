@@ -1,7 +1,40 @@
 import WavUploader from "./components/wavupload.jsx";
+import { useEffect, useState } from "react";
 
 
 export default function App() {
+
+  //------------------FLASK API CONNECTION HERE-----------------------------
+
+  const [serverMessage, setServerMessage] = useState("connecting to flask");
+
+  useEffect(()=> {
+
+    async function testServer() {
+      try {
+      const res = await fetch("http://localhost:5001/api/hello");
+      const data = await res.json();
+
+      setServerMessage(data.message);
+
+      console.log('success')
+
+
+      } catch(err) {
+        console.log('error')
+      }
+    }
+
+    
+    
+    testServer();
+
+
+  }, [])
+
+
+
+  //-----------------------------------------------------------------------
 
   // Placeholder until the Flask API is ready.
   // Later this will send the file to the server.
