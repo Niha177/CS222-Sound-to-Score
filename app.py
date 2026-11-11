@@ -19,14 +19,14 @@ SHEET_MUSIC_DIRECTORY = PROJECT_ROOT / "Sheet Music"
 PRESETS = {
     "piano":   {"onset_threshold": 0.8, "frame_threshold": 0.6, # tested
                 "minimum_frequency": 27,  "maximum_frequency": 4200},
-    "guitar":  {"onset_threshold": 0.8, "frame_threshold": 0.6,
-                "minimum_frequency": 80,"maximum_frequency": 2400},
-    "bass":    {"onset_threshold": 0.8, "frame_threshold": 0.6,
-                "minimum_frequency": 35, "maximum_frequency": None},
-    "violin":  {"onset_threshold": 0.5, "frame_threshold": 0.6,     # tested - violin's volume does not start with an attack
+    "guitar":  {"onset_threshold": 0.7, "frame_threshold": 0.6,     # tested
+                "minimum_frequency": 65,"maximum_frequency": 1200}, 
+    "bass":    {"onset_threshold": 0.6, "frame_threshold": 0.6,     # tested
+                "minimum_frequency": 35, "maximum_frequency": 400},
+    "violin":  {"onset_threshold": 0.6, "frame_threshold": 0.6,     # tested - violin's volume does not start with an attack
                 "minimum_frequency": 170, "maximum_frequency": 2800},
-    "flute":   {"onset_threshold": 0.8, "frame_threshold": 0.6,
-                "minimum_frequency": 260, "maximum_frequency": 2200},
+    "flute":   {"onset_threshold": 0.5, "frame_threshold": 0.6,     # tested - might need slight adjustments
+                "minimum_frequency": 130, "maximum_frequency": 2200},
     "horn":   {"onset_threshold": 0.8, "frame_threshold": 0.6,      # tested
                 "minimum_frequency": 50, "maximum_frequency": 1000},
     "default": {"onset_threshold": 0.8, "frame_threshold": 0.6,
