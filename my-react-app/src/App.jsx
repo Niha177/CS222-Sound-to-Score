@@ -37,7 +37,34 @@ export default function App() {
 
   //-----------------------------------------------------------------------
 
+ // const [file, setFile] = useState(null);
+
+
+  //const [audioUrl, setAudioUrl] = useState(null);
+
+  const USE_MOCK = true; //FOR TESTING PURPOSES
+
+  const[data, setData] = useState(null)
+  const[success, setSuccess] = useState(false)
+
+
+
   async function handleConvert(file) {
+
+    if (USE_MOCK) {
+
+  
+
+      // Pretend the server takes 2 seconds.
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
+      setSuccess(true); //STATE
+      setData("/Test_Files/TESTING.pdf")
+
+
+      return;
+    }
+
     const formData = new FormData();
     formData.append("file", file);
 
@@ -48,7 +75,12 @@ export default function App() {
     const result = await response.json();
 
     if (!response.ok) {
+   
       throw new Error(result.error || "Conversion failed.");
+      
+    } else {
+      setSuccess(true); //STATE
+      setData("/Test_Files/TESTING.pdf") //TEMPORARY, PUT ACTUAL FILE IN LATER
     }
 
     console.log(result.message);
@@ -76,10 +108,14 @@ export default function App() {
         Upload a recording of a single melody to turn it into sheet music.
       </p>
 
-      <WavUploader onConvert={handleConvert} />
+      <WavUploader 
+        onConvert={handleConvert} 
+
+
+      />
 
      
-       <PdfDownload />
+       {success && <PdfDownload data={data}/>}
 
     </main>
   );

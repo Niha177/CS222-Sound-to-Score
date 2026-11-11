@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { usePDF } from "react-to-pdf";
 
-export default function PdfDownload() {
+export default function PdfDownload({data}) {
 
-    const[data, setData] = useState("/Test_Files/TESTING.pdf")
+    
     //using temp pdf for now
 
    
