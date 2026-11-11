@@ -88,12 +88,26 @@ def file_upload():
     if not filename:
         return jsonify({"error": "Invalid filename"}), 400
 
+    instrument = request.form.get("instrument", "default").lower()
+    if instrument not in PRESETS:
+        return jsonify({"error": "Invalid instrument"}), 400
+
+    try:
+        tempo = int(request.form.get("tempo", 120))
+    except (TypeError, ValueError):
+        return jsonify({"error": "Tempo must be a whole number"}), 400
+
+    if not 40 <= tempo <= 300:
+        return jsonify({"error": "Tempo must be between 40 and 300 BPM"}), 400
+
     SAMPLES_DIRECTORY.mkdir(exist_ok=True)
     uploaded_file_path = SAMPLES_DIRECTORY / filename
     uploaded_file.save(str(uploaded_file_path))
 
     try:
-        sheet_music_path = convert_to_sheet_music(uploaded_file_path)
+        sheet_music_path = convert_to_sheet_music(
+            uploaded_file_path, instrument=instrument, tempo=tempo
+        )
         #   Do something with this
     except Exception as error:
         app.logger.exception("Could not convert %s", filename)
