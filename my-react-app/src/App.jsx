@@ -1,4 +1,5 @@
 import WavUploader from "./components/wavupload.jsx";
+import PdfDownload from "./components/pdfDownload.jsx"
 import { useEffect, useState } from "react";
 
 
@@ -36,13 +37,21 @@ export default function App() {
 
   //-----------------------------------------------------------------------
 
-  // Placeholder until the Flask API is ready.
-  // Later this will send the file to the server.
-  function handleConvert(file) {
+  async function handleConvert(file) {
+    const formData = new FormData();
+    formData.append("file", file);
 
-    console.log("Ready to convert:", file.name);
+    const response = await fetch("http://localhost:5001/convert", {
+      method: "POST",
+      body: formData,
+    });
+    const result = await response.json();
 
-    alert(`"${file.name}" is ready. Conversion will be connected to the server soon.`);
+    if (!response.ok) {
+      throw new Error(result.error || "Conversion failed.");
+    }
+
+    console.log(result.message);
   }
 
 
@@ -68,6 +77,9 @@ export default function App() {
       </p>
 
       <WavUploader onConvert={handleConvert} />
+
+     
+       <PdfDownload />
 
     </main>
   );
