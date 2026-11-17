@@ -4,7 +4,7 @@ from flask import Flask, jsonify, request
 from flask_cors import CORS     # for connecting to react
 from basic_pitch.inference import predict_and_save
 from basic_pitch import ICASSP_2022_MODEL_PATH
-from music21 import converter
+from music21 import converter, instrument as music21_instrument
 from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
@@ -25,13 +25,51 @@ PRESETS = {
                 "minimum_frequency": 35, "maximum_frequency": 400},
     "violin":  {"onset_threshold": 0.6, "frame_threshold": 0.6,     # tested - violin's volume does not start with an attack
                 "minimum_frequency": 170, "maximum_frequency": 2800},
-    "flute":   {"onset_threshold": 0.5, "frame_threshold": 0.6,     # tested - might need slight adjustments
+    "flute":   {"onset_threshold": 0.6, "frame_threshold": 0.6,     # tested - might need slight adjustments
                 "minimum_frequency": 130, "maximum_frequency": 2200},
     "horn":   {"onset_threshold": 0.8, "frame_threshold": 0.6,      # tested
                 "minimum_frequency": 50, "maximum_frequency": 1000},
     "default": {"onset_threshold": 0.8, "frame_threshold": 0.6,
                 "minimum_frequency": None, "maximum_frequency": None}
 }
+
+# These classes provide both the visible part name in MusicXML and the matching
+# MIDI instrument metadata.  Keep the keys aligned with the values sent by the
+# instrument picker in the React app.
+SHEET_MUSIC_INSTRUMENTS = {
+    "piano": music21_instrument.Piano,
+    "guitar": music21_instrument.AcousticGuitar,
+    "bass": music21_instrument.ElectricBass,
+    "violin": music21_instrument.Violin,
+    "flute": music21_instrument.Flute,
+    "horn": music21_instrument.Horn,
+    "default": music21_instrument.Instrument,
+}
+
+
+def apply_sheet_music_instrument(score, selected_instrument):
+    """Replace Basic Pitch's Electric Piano metadata with the user's choice."""
+    instrument_class = SHEET_MUSIC_INSTRUMENTS[selected_instrument]
+
+    for part in score.parts:
+        existing_instruments = list(
+            part.recurse().getElementsByClass(music21_instrument.Instrument)
+        )
+        if existing_instruments:
+            for existing in existing_instruments:
+                selected = instrument_class()
+                if selected_instrument == "default":
+                    selected.instrumentName = "Instrument"
+                    selected.partName = "Instrument"
+                existing.activeSite.replace(existing, selected)
+        else:
+            selected = instrument_class()
+            if selected_instrument == "default":
+                selected.instrumentName = "Instrument"
+                selected.partName = "Instrument"
+            part.insert(0, selected)
+
+
 def convert_to_sheet_music(file_path, instrument="default", tempo=120):
     values = PRESETS.get(instrument, PRESETS["default"])
     ONSET_THRESHOLD = values["onset_threshold"]
@@ -67,7 +105,10 @@ def convert_to_sheet_music(file_path, instrument="default", tempo=120):
     file_name = file_path.stem
     score = converter.parse(str(MIDI_DIRECTORY / f"{file_name}_basic_pitch.mid"))
 
-    # We should add instrument specification later
+    # Path.stem removes the final extension, so the displayed score title
+    # matches the uploaded audio filename without its file type.
+    score.metadata.title = file_name
+    apply_sheet_music_instrument(score, instrument)
 
     # write a file
     sheet_music_path = SHEET_MUSIC_DIRECTORY / f"{file_name}.musicxml"
