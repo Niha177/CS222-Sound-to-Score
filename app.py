@@ -80,6 +80,11 @@ def convert_to_sheet_music(file_path, instrument="default", tempo=120):
     # Go down till 16th triplets. 75 ms is the default for 120 BPM
 
 
+    # Basic Pitch refuses to overwrite an existing MIDI file, so re-uploading a
+    # file with the same name would fail. Remove the old output first.
+    midi_path = MIDI_DIRECTORY / f"{file_path.stem}_basic_pitch.mid"
+    midi_path.unlink(missing_ok=True)
+
     # convert audio to MIDI. This pauses the program, we don't need a timer for music21
     predict_and_save(
         audio_path_list=[str(file_path)],
@@ -114,6 +119,19 @@ def convert_to_sheet_music(file_path, instrument="default", tempo=120):
     sheet_music_path = SHEET_MUSIC_DIRECTORY / f"{file_name}.musicxml"
     score.write("musicxml", fp=str(sheet_music_path))
     return sheet_music_path
+
+
+@app.route("/api/hello", methods=["GET", "POST"])
+def hello():
+    """Simple connection check: echoes back whatever JSON the frontend sends."""
+    if request.method == "POST":
+        data = request.get_json(silent=True) or {}
+        return jsonify({
+            "message": "Hello from Flask!",
+            "received": data,
+        })
+
+    return jsonify({"message": "Hello from Flask!"})
 
 
 @app.route("/convert", methods=["POST"])

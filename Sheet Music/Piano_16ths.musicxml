@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE score-partwise  PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
 <score-partwise version="4.0">
-  <movement-title>Music21 Fragment</movement-title>
+  <work>
+    <work-title>Piano_16ths</work-title>
+  </work>
+  <movement-title>Piano_16ths</movement-title>
   <identification>
     <creator type="composer">Music21</creator>
     <encoding>
-      <encoding-date>2026-11-07</encoding-date>
+      <encoding-date>2026-11-18</encoding-date>
       <software>music21 v.10.5.0</software>
       <supports element="beam" type="yes" />
       <supports element="stem" type="yes" />
@@ -19,21 +22,15 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="Pa28d23fcb2b525da43e3af3f52f8ccb4">
-      <part-name>Electric Piano</part-name>
-      <part-abbreviation>E.Pno</part-abbreviation>
-      <score-instrument id="I7e8e8d28686487aa26407956ee456364">
-        <instrument-name>Electric Piano</instrument-name>
-        <instrument-abbreviation>E.Pno</instrument-abbreviation>
+    <score-part id="P11c170c772ee19fdefd7a620c835bbe8">
+      <part-name>Instrument</part-name>
+      <score-instrument id="Ief4c125a40284b651cbaed8e8682aa7b">
+        <instrument-name>Instrument</instrument-name>
       </score-instrument>
-      <midi-instrument id="I7e8e8d28686487aa26407956ee456364">
-        <midi-channel>1</midi-channel>
-        <midi-program>5</midi-program>
-      </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="Pa28d23fcb2b525da43e3af3f52f8ccb4">
+  <part id="P11c170c772ee19fdefd7a620c835bbe8">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
