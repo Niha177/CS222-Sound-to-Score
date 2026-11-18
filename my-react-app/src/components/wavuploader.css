@@ -102,6 +102,40 @@
 }
 
 
+/* tempo setting (placeholder) */
+
+.tempo-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tempo-field__label {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.tempo-field__input {
+  width: 90px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #1e293b;
+}
+
+.tempo-field__input:focus-visible {
+  outline: none;
+  border-color: #4f46e5;
+}
+
+.tempo-field__hint {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+
 /* Buttons */
 
 .button {

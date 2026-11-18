@@ -13,16 +13,27 @@ export default function App() {
 
     async function testServer() {
       try {
-      const res = await fetch("http://localhost:5001/api/hello");
-      const data = await res.json();
+        // send a simple JSON message to Flask and read its JSON reply
+        
+        const res = await fetch("/api/hello", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: "Hello from React!" }),
+        });
 
-      setServerMessage(data.message);
+        if (!res.ok) {
+          throw new Error(`Server responded with ${res.status}`);
+        }
 
-      console.log('success')
+        const data = await res.json();
 
+        setServerMessage(data.message);
 
-      } catch(err) {
-        console.log('error')
+        console.log("Flask replied:", data);
+
+      } catch (err) {
+        setServerMessage("could not connect to flask");
+        console.log("error connecting to flask:", err);
       }
     }
 
@@ -42,20 +53,22 @@ export default function App() {
 
   //const [audioUrl, setAudioUrl] = useState(null);
 
-  const USE_MOCK = true; //FOR TESTING PURPOSES
+  const USE_MOCK = false; //set to true to fake the conversion without the backend
 
   const[data, setData] = useState(null)
   const[success, setSuccess] = useState(false)
+  const[result, setResult] = useState(null) // JSON reply from /convert
 
 
 
-  async function handleConvert(file) {
+  async function handleConvert(file, tempo) {
+
+    setSuccess(false);
+    setResult(null);
 
     if (USE_MOCK) {
 
-  
 
-      // Pretend the server takes 2 seconds.
       await new Promise((resolve) => setTimeout(resolve, 2000));
 
       setSuccess(true); //STATE
@@ -65,25 +78,40 @@ export default function App() {
       return;
     }
 
+    // form fields must match what backend/app.py /convert reads
     const formData = new FormData();
     formData.append("file", file);
 
-    const response = await fetch("http://localhost:5001/convert", {
-      method: "POST",
-      body: formData,
-    });
-    const result = await response.json();
-
-    if (!response.ok) {
-   
-      throw new Error(result.error || "Conversion failed.");
-      
-    } else {
-      setSuccess(true); //STATE
-      setData("/Test_Files/TESTING.pdf") //TEMPORARY, PUT ACTUAL FILE IN LATER
+    // only send tempo if the user typed one; the backend defaults to 120
+    if (tempo !== "" && tempo !== undefined) {
+      formData.append("tempo", tempo);
     }
 
-    console.log(result.message);
+    // TODO: send the user's instrument once there's a picker in the UI
+    // formData.append("instrument", "piano");
+
+    let response;
+
+    try {
+      // relative URL: Vite forwards it to Flask (see vite.config.js)
+      response = await fetch("/convert", {
+        method: "POST",
+        body: formData,
+      });
+    } catch {
+      throw new Error("Could not reach the server. Is the backend running on port 5001?");
+    }
+
+    const reply = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(reply.error || "Conversion failed.");
+    }
+
+    console.log("Conversion result:", reply);
+
+    setResult(reply);
+    setSuccess(true); //STATE
   }
 
 
@@ -108,6 +136,11 @@ export default function App() {
         Upload a recording of a single melody to turn it into sheet music.
       </p>
 
+      {/* backend connection status */}
+      <p style={{ margin: "0 0 16px", color: "#64748b", fontSize: "0.85rem" }}>
+        Server: {serverMessage}
+      </p>
+
       <WavUploader 
         onConvert={handleConvert} 
 
@@ -115,7 +148,30 @@ export default function App() {
       />
 
      
-       {success && <PdfDownload data={data}/>}
+       {/* mock mode still shows the test PDF */}
+       {success && USE_MOCK && <PdfDownload data={data}/>}
+
+       {/* real backend: show what it returned.
+           TODO: swap for PdfDownload once the backend serves the file */}
+       {success && result && (
+        <div
+          style={{
+            marginTop: "24px",
+            padding: "16px",
+            width: "100%",
+            maxWidth: "520px",
+            boxSizing: "border-box",
+            borderRadius: "12px",
+            background: "#ecfdf5",
+            color: "#065f46",
+          }}
+        >
+          <p style={{ margin: "0 0 6px", fontWeight: 600 }}>{result.message}</p>
+          <p style={{ margin: 0, fontSize: "0.9rem", wordBreak: "break-all" }}>
+            Sheet music saved on the server at: backend/{result.sheet_music_file}
+          </p>
+        </div>
+       )}
 
     </main>
   );
