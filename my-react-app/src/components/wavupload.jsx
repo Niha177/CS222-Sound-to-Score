@@ -6,16 +6,6 @@ const MAX_FILE_SIZE_MB = 20; //decide on limit later
 
 const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
 
-const INSTRUMENTS = [
-  { value: "default", label: "Automatic" },
-  { value: "piano", label: "Piano" },
-  { value: "guitar", label: "Guitar" },
-  { value: "bass", label: "Bass" },
-  { value: "violin", label: "Violin" },
-  { value: "flute", label: "Flute" },
-  { value: "horn", label: "Horn" },
-];
-
 
 function formatFileSize(bytes) {
 
@@ -60,8 +50,6 @@ export default function WavUploader({ onConvert }) {
   const [error, setError] = useState(null);
 
   const [isConverting, setIsConverting] = useState(false);
-
-  const [instrument, setInstrument] = useState("default");
 
   const [tempo, setTempo] = useState(120);
 
@@ -182,7 +170,7 @@ export default function WavUploader({ onConvert }) {
     setError(null);
 
     try {
-      await onConvert(file, { instrument, tempo });
+      await onConvert(file, { tempo });
     } catch (conversionError) {
       setError(conversionError.message || "Conversion failed.");
     } finally {
@@ -208,19 +196,6 @@ export default function WavUploader({ onConvert }) {
       />
 
       <div className="conversion-settings">
-        <label className="conversion-settings__field">
-          <span>Instrument</span>
-          <select
-            value={instrument}
-            onChange={(event) => setInstrument(event.target.value)}
-            disabled={isConverting}
-          >
-            {INSTRUMENTS.map(({ value, label }) => (
-              <option key={value} value={value}>{label}</option>
-            ))}
-          </select>
-        </label>
-
         <label className="conversion-settings__field">
           <span>Tempo (BPM)</span>
           <input

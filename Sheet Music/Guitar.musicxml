@@ -5,7 +5,7 @@
   <identification>
     <creator type="composer">Music21</creator>
     <encoding>
-      <encoding-date>2026-11-11</encoding-date>
+      <encoding-date>2026-11-22</encoding-date>
       <software>music21 v.10.5.0</software>
       <supports element="beam" type="yes" />
       <supports element="stem" type="yes" />
@@ -19,21 +19,21 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P0446e3511e8210fac88242d1c067d9f9">
-      <part-name>Electric Piano</part-name>
-      <part-abbreviation>E.Pno</part-abbreviation>
-      <score-instrument id="Ia8089d759dd0b3bbfaa4aab659a99f72">
-        <instrument-name>Electric Piano</instrument-name>
-        <instrument-abbreviation>E.Pno</instrument-abbreviation>
+    <score-part id="Pb8efbb33711f42dcde8cfafd04446b1b">
+      <part-name>Guitar (clean)</part-name>
+      <part-abbreviation>Ac Gtr</part-abbreviation>
+      <score-instrument id="Ied614c8de490d92cf0b4e49cda74b3b6">
+        <instrument-name>Guitar (clean)</instrument-name>
+        <instrument-abbreviation>Ac Gtr</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="Ia8089d759dd0b3bbfaa4aab659a99f72">
+      <midi-instrument id="Ied614c8de490d92cf0b4e49cda74b3b6">
         <midi-channel>1</midi-channel>
-        <midi-program>5</midi-program>
+        <midi-program>25</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P0446e3511e8210fac88242d1c067d9f9">
+  <part id="Pb8efbb33711f42dcde8cfafd04446b1b">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -47,15 +47,6 @@
           <line>2</line>
         </clef>
       </attributes>
-      <direction>
-        <direction-type>
-          <metronome parentheses="no">
-            <beat-unit>quarter</beat-unit>
-            <per-minute>120</per-minute>
-          </metronome>
-        </direction-type>
-        <sound tempo="120" />
-      </direction>
       <note>
         <rest measure="yes" />
         <duration>40320</duration>
@@ -63,33 +54,36 @@
     </measure>
     <!--========================= Measure 2 ==========================-->
     <measure implicit="no" number="2">
-      <note dynamics="115.56">
+      <note dynamics="111.11">
         <pitch>
           <step>F</step>
           <octave>4</octave>
         </pitch>
         <duration>5040</duration>
+        <instrument id="Ied614c8de490d92cf0b4e49cda74b3b6" />
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">begin</beam>
       </note>
-      <note dynamics="116.67">
+      <note dynamics="111.11">
         <pitch>
           <step>F</step>
           <octave>4</octave>
         </pitch>
         <duration>2520</duration>
+        <instrument id="Ied614c8de490d92cf0b4e49cda74b3b6" />
         <type>16th</type>
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">begin</beam>
       </note>
-      <note dynamics="107.78">
+      <note dynamics="111.11">
         <pitch>
           <step>E</step>
           <octave>4</octave>
         </pitch>
         <duration>2520</duration>
+        <instrument id="Ied614c8de490d92cf0b4e49cda74b3b6" />
         <type>16th</type>
         <stem>up</stem>
         <beam number="1">end</beam>
@@ -101,68 +95,75 @@
           <octave>4</octave>
         </pitch>
         <duration>5040</duration>
+        <instrument id="Ied614c8de490d92cf0b4e49cda74b3b6" />
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">begin</beam>
       </note>
-      <note dynamics="115.56">
+      <note dynamics="111.11">
         <pitch>
           <step>F</step>
           <octave>4</octave>
         </pitch>
         <duration>5040</duration>
+        <instrument id="Ied614c8de490d92cf0b4e49cda74b3b6" />
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">end</beam>
       </note>
-      <note dynamics="116.67">
+      <note dynamics="111.11">
         <pitch>
           <step>F</step>
           <octave>4</octave>
         </pitch>
         <duration>5040</duration>
+        <instrument id="Ied614c8de490d92cf0b4e49cda74b3b6" />
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">begin</beam>
       </note>
-      <note dynamics="118.89">
+      <note dynamics="111.11">
         <pitch>
           <step>F</step>
           <octave>4</octave>
         </pitch>
         <duration>2520</duration>
+        <instrument id="Ied614c8de490d92cf0b4e49cda74b3b6" />
         <type>16th</type>
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">begin</beam>
       </note>
-      <note dynamics="107.78">
+      <note dynamics="111.11">
         <pitch>
           <step>E</step>
           <octave>4</octave>
         </pitch>
         <duration>2520</duration>
+        <instrument id="Ied614c8de490d92cf0b4e49cda74b3b6" />
         <type>16th</type>
         <stem>up</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
       </note>
-      <note dynamics="108.89">
+      <note dynamics="111.11">
         <pitch>
           <step>G</step>
           <octave>4</octave>
         </pitch>
         <duration>5040</duration>
+        <instrument id="Ied614c8de490d92cf0b4e49cda74b3b6" />
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">begin</beam>
       </note>
-      <note dynamics="115.56">
+      <note dynamics="111.11">
         <pitch>
           <step>F</step>
           <octave>4</octave>
         </pitch>
         <duration>5040</duration>
+        <instrument id="Ied614c8de490d92cf0b4e49cda74b3b6" />
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">end</beam>
@@ -170,64 +171,67 @@
     </measure>
     <!--========================= Measure 3 ==========================-->
     <measure implicit="no" number="3">
-      <note dynamics="117.78">
+      <note dynamics="111.11">
         <pitch>
           <step>F</step>
           <octave>4</octave>
         </pitch>
         <duration>5040</duration>
+        <instrument id="Ied614c8de490d92cf0b4e49cda74b3b6" />
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">begin</beam>
       </note>
-      <note>
+      <note dynamics="111.11">
         <pitch>
           <step>F</step>
           <octave>4</octave>
         </pitch>
         <duration>2520</duration>
+        <instrument id="Ied614c8de490d92cf0b4e49cda74b3b6" />
         <type>16th</type>
         <stem>up</stem>
-        <beam number="1">end</beam>
-        <beam number="2">backward hook</beam>
+        <beam number="1">continue</beam>
+        <beam number="2">begin</beam>
       </note>
-      <note>
-        <chord />
+      <note dynamics="111.11">
         <pitch>
           <step>E</step>
           <octave>4</octave>
         </pitch>
         <duration>2520</duration>
+        <instrument id="Ied614c8de490d92cf0b4e49cda74b3b6" />
         <type>16th</type>
+        <stem>up</stem>
+        <beam number="1">end</beam>
+        <beam number="2">end</beam>
       </note>
-      <note>
-        <rest />
-        <duration>2520</duration>
-        <type>16th</type>
-      </note>
-      <note dynamics="113.33">
+      <note dynamics="111.11">
         <pitch>
           <step>G</step>
           <octave>4</octave>
         </pitch>
         <duration>5040</duration>
+        <instrument id="Ied614c8de490d92cf0b4e49cda74b3b6" />
         <type>eighth</type>
+        <stem>up</stem>
+        <beam number="1">begin</beam>
       </note>
-      <note dynamics="102.22">
+      <note dynamics="111.11">
         <pitch>
           <step>F</step>
           <octave>4</octave>
         </pitch>
-        <duration>17640</duration>
-        <type>quarter</type>
-        <dot />
-        <dot />
+        <duration>5040</duration>
+        <instrument id="Ied614c8de490d92cf0b4e49cda74b3b6" />
+        <type>eighth</type>
+        <stem>up</stem>
+        <beam number="1">end</beam>
       </note>
       <note>
         <rest />
-        <duration>7560</duration>
-        <type>eighth</type>
-        <dot />
+        <duration>20160</duration>
+        <type>half</type>
       </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
