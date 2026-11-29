@@ -152,7 +152,7 @@ export default function App() {
        {success && USE_MOCK && <PdfDownload data={data}/>}
 
        {/* real backend: show what it returned.
-           TODO: swap for PdfDownload once the backend serves the file */}
+           TODO: swap for PdfDownload once the backend produces a PDF */}
        {success && result && (
         <div
           style={{
@@ -167,9 +167,25 @@ export default function App() {
           }}
         >
           <p style={{ margin: "0 0 6px", fontWeight: 600 }}>{result.message}</p>
-          <p style={{ margin: 0, fontSize: "0.9rem", wordBreak: "break-all" }}>
-            Sheet music saved on the server at: backend/{result.sheet_music_file}
+          <p style={{ margin: "0 0 12px", fontSize: "0.9rem" }}>
+            Download the score, then open it in MuseScore (or another notation
+            app) to view, play or print it.
           </p>
+          <a
+            href={`/api/sheet-music/${encodeURIComponent(result.sheet_music_file.split("/").pop())}`}
+            download
+            style={{
+              display: "inline-block",
+              padding: "10px 16px",
+              borderRadius: "8px",
+              background: "#047857",
+              color: "#ffffff",
+              fontWeight: 600,
+              textDecoration: "none",
+            }}
+          >
+            Download sheet music (.musicxml)
+          </a>
         </div>
        )}
 
