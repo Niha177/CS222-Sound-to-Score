@@ -3,10 +3,9 @@ import WavUploader from "./components/wavupload.jsx";
 
 export default function App() {
 
-  async function handleConvert(file, { instrument, tempo }) {
+  async function handleConvert(file, { tempo }) {
     const formData = new FormData();
     formData.append("file", file);
-    formData.append("instrument", instrument);
     formData.append("tempo", tempo);
 
     const response = await fetch("http://localhost:5001/convert", {

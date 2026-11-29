@@ -5,7 +5,7 @@
   <identification>
     <creator type="composer">Music21</creator>
     <encoding>
-      <encoding-date>2026-11-11</encoding-date>
+      <encoding-date>2026-11-22</encoding-date>
       <software>music21 v.10.5.0</software>
       <supports element="beam" type="yes" />
       <supports element="stem" type="yes" />
@@ -19,21 +19,61 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P1b72608785bec614235887521262eabc">
-      <part-name>Electric Piano</part-name>
-      <part-abbreviation>E.Pno</part-abbreviation>
-      <score-instrument id="I5a7f698cb8a1e2f91f7c584384adc9b6">
-        <instrument-name>Electric Piano</instrument-name>
-        <instrument-abbreviation>E.Pno</instrument-abbreviation>
+    <score-part id="Pfe601a30e7a1585a0bfbfb467c35a531">
+      <part-name>Guitar (distortion)</part-name>
+      <part-abbreviation>Ac Gtr</part-abbreviation>
+      <score-instrument id="Ice5ec25a2c79ca05c5a9b78e2545c025">
+        <instrument-name>Guitar (distortion)</instrument-name>
+        <instrument-abbreviation>Ac Gtr</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I5a7f698cb8a1e2f91f7c584384adc9b6">
+      <score-instrument id="I4de4b8fb147113d6fc37335abfe97318">
+        <instrument-name>Electric Guitar</instrument-name>
+        <instrument-abbreviation>Elec Gtr</instrument-abbreviation>
+      </score-instrument>
+      <midi-instrument id="Ice5ec25a2c79ca05c5a9b78e2545c025">
         <midi-channel>1</midi-channel>
-        <midi-program>5</midi-program>
+        <midi-program>25</midi-program>
+      </midi-instrument>
+      <midi-instrument id="I4de4b8fb147113d6fc37335abfe97318">
+        <midi-channel>2</midi-channel>
+        <midi-program>31</midi-program>
+      </midi-instrument>
+    </score-part>
+    <score-part id="P425c6990e87dfa7cf5fd86b1f7e0ddef">
+      <part-name>Bass</part-name>
+      <part-abbreviation>B</part-abbreviation>
+      <score-instrument id="I2cc85c8cb3731e2c3aecd25346ea332a">
+        <instrument-name>Bass</instrument-name>
+        <instrument-abbreviation>B</instrument-abbreviation>
+      </score-instrument>
+      <score-instrument id="I9b85dab757dbce98c1880aea2cecb4f5">
+        <instrument-name>Electric Bass</instrument-name>
+        <instrument-abbreviation>Elec b</instrument-abbreviation>
+      </score-instrument>
+      <midi-instrument id="I2cc85c8cb3731e2c3aecd25346ea332a">
+        <midi-channel>3</midi-channel>
+        <midi-program>54</midi-program>
+      </midi-instrument>
+      <midi-instrument id="I9b85dab757dbce98c1880aea2cecb4f5">
+        <midi-channel>4</midi-channel>
+        <midi-program>34</midi-program>
+      </midi-instrument>
+    </score-part>
+    <score-part id="P38ef5643fcad2441897e766398cd97d7">
+      <part-name>Reed</part-name>
+      <part-abbreviation>S Sax</part-abbreviation>
+      <score-instrument id="I35d70c950ff51a153fcb80db61e1f936">
+        <instrument-name>Soprano Saxophone</instrument-name>
+        <instrument-abbreviation>S Sax</instrument-abbreviation>
+      </score-instrument>
+      <midi-instrument id="I35d70c950ff51a153fcb80db61e1f936">
+        <midi-channel>5</midi-channel>
+        <midi-program>65</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P1b72608785bec614235887521262eabc">
+  <part id="Pfe601a30e7a1585a0bfbfb467c35a531">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -63,29 +103,28 @@
     </measure>
     <!--========================= Measure 2 ==========================-->
     <measure implicit="no" number="2">
-      <note dynamics="112.22">
-        <pitch>
-          <step>E</step>
-          <octave>6</octave>
-        </pitch>
+      <note>
+        <rest />
         <duration>15120</duration>
         <type>quarter</type>
         <dot />
       </note>
-      <note dynamics="113.33">
+      <note dynamics="111.11">
         <pitch>
           <step>E</step>
-          <octave>6</octave>
+          <octave>5</octave>
         </pitch>
         <duration>5040</duration>
+        <instrument id="I4de4b8fb147113d6fc37335abfe97318" />
         <type>eighth</type>
       </note>
       <note dynamics="111.11">
         <pitch>
           <step>G</step>
-          <octave>6</octave>
+          <octave>5</octave>
         </pitch>
         <duration>5040</duration>
+        <instrument id="I4de4b8fb147113d6fc37335abfe97318" />
         <type>eighth</type>
       </note>
       <note>
@@ -96,9 +135,10 @@
       <note dynamics="111.11">
         <pitch>
           <step>E</step>
-          <octave>6</octave>
+          <octave>5</octave>
         </pitch>
         <duration>5040</duration>
+        <instrument id="I4de4b8fb147113d6fc37335abfe97318" />
         <type>eighth</type>
       </note>
       <note>
@@ -109,109 +149,203 @@
       <note dynamics="111.11">
         <pitch>
           <step>D</step>
-          <octave>6</octave>
+          <octave>5</octave>
         </pitch>
         <duration>5040</duration>
+        <instrument id="I4de4b8fb147113d6fc37335abfe97318" />
         <type>eighth</type>
       </note>
     </measure>
     <!--========================= Measure 3 ==========================-->
     <measure implicit="no" number="3">
-      <note dynamics="110.00">
+      <note dynamics="111.11">
         <pitch>
           <step>C</step>
-          <octave>6</octave>
+          <octave>5</octave>
         </pitch>
-        <duration>17640</duration>
+        <duration>10080</duration>
+        <instrument id="I4de4b8fb147113d6fc37335abfe97318" />
         <type>quarter</type>
-        <dot />
-        <dot />
       </note>
       <note>
         <rest />
-        <duration>2520</duration>
-        <type>16th</type>
-      </note>
-      <note dynamics="102.22">
-        <pitch>
-          <step>B</step>
-          <octave>5</octave>
-        </pitch>
-        <duration>20160</duration>
-        <tie type="start" />
+        <duration>30240</duration>
         <type>half</type>
-        <notations>
-          <tied type="start" />
-        </notations>
+        <dot />
+      </note>
+      <barline location="right">
+        <bar-style>light-heavy</bar-style>
+      </barline>
+    </measure>
+  </part>
+  <!--=========================== Part 2 ===========================-->
+  <part id="P425c6990e87dfa7cf5fd86b1f7e0ddef">
+    <!--========================= Measure 1 ==========================-->
+    <measure implicit="no" number="1">
+      <attributes>
+        <divisions>10080</divisions>
+        <time>
+          <beats>4</beats>
+          <beat-type>4</beat-type>
+        </time>
+        <clef>
+          <sign>F</sign>
+          <line>4</line>
+        </clef>
+      </attributes>
+      <direction>
+        <direction-type>
+          <words />
+        </direction-type>
+        <sound tempo="130" />
+      </direction>
+      <note>
+        <rest measure="yes" />
+        <duration>40320</duration>
       </note>
     </measure>
-    <!--========================= Measure 4 ==========================-->
-    <measure implicit="no" number="4">
-      <note dynamics="102.22">
-        <pitch>
-          <step>B</step>
-          <octave>5</octave>
-        </pitch>
-        <duration>10080</duration>
-        <tie type="stop" />
-        <type>quarter</type>
-        <notations>
-          <tied type="stop" />
-        </notations>
-      </note>
+    <!--========================= Measure 2 ==========================-->
+    <measure implicit="no" number="2">
       <note>
         <rest />
-        <duration>10080</duration>
+        <duration>15120</duration>
         <type>quarter</type>
+        <dot />
       </note>
-      <note>
-        <rest />
-        <duration>2520</duration>
-        <type>16th</type>
-      </note>
-      <note dynamics="102.22">
+      <note dynamics="111.11">
         <pitch>
-          <step>B</step>
-          <octave>5</octave>
+          <step>A</step>
+          <octave>2</octave>
         </pitch>
-        <duration>3360</duration>
+        <duration>5040</duration>
+        <instrument id="I9b85dab757dbce98c1880aea2cecb4f5" />
         <type>eighth</type>
-        <time-modification>
-          <actual-notes>3</actual-notes>
-          <normal-notes>2</normal-notes>
-          <normal-type>eighth</normal-type>
-        </time-modification>
-        <notations>
-          <tuplet bracket="yes" number="1" placement="above" type="start">
-            <tuplet-actual>
-              <tuplet-number>3</tuplet-number>
-              <tuplet-type>eighth</tuplet-type>
-            </tuplet-actual>
-            <tuplet-normal>
-              <tuplet-number>2</tuplet-number>
-              <tuplet-type>eighth</tuplet-type>
-            </tuplet-normal>
-          </tuplet>
-        </notations>
       </note>
-      <note>
-        <rest />
-        <duration>6720</duration>
-        <type>quarter</type>
-        <time-modification>
-          <actual-notes>3</actual-notes>
-          <normal-notes>2</normal-notes>
-          <normal-type>quarter</normal-type>
-        </time-modification>
-        <notations>
-          <tuplet number="1" type="stop" />
-        </notations>
-      </note>
-      <note>
-        <rest />
+      <note dynamics="111.11">
+        <pitch>
+          <step>A</step>
+          <octave>2</octave>
+        </pitch>
         <duration>7560</duration>
+        <instrument id="I9b85dab757dbce98c1880aea2cecb4f5" />
         <type>eighth</type>
         <dot />
+        <stem>up</stem>
+        <beam number="1">begin</beam>
+      </note>
+      <note dynamics="111.11">
+        <pitch>
+          <step>A</step>
+          <octave>2</octave>
+        </pitch>
+        <duration>7560</duration>
+        <instrument id="I9b85dab757dbce98c1880aea2cecb4f5" />
+        <type>eighth</type>
+        <dot />
+        <stem>up</stem>
+        <beam number="1">end</beam>
+      </note>
+      <note dynamics="111.11">
+        <pitch>
+          <step>A</step>
+          <octave>2</octave>
+        </pitch>
+        <duration>5040</duration>
+        <instrument id="I9b85dab757dbce98c1880aea2cecb4f5" />
+        <type>eighth</type>
+        <beam number="1">end</beam>
+      </note>
+    </measure>
+    <!--========================= Measure 3 ==========================-->
+    <measure implicit="no" number="3">
+      <note dynamics="111.11">
+        <pitch>
+          <step>A</step>
+          <octave>2</octave>
+        </pitch>
+        <duration>10080</duration>
+        <instrument id="I9b85dab757dbce98c1880aea2cecb4f5" />
+        <type>quarter</type>
+      </note>
+      <note>
+        <rest />
+        <duration>30240</duration>
+        <type>half</type>
+        <dot />
+      </note>
+      <barline location="right">
+        <bar-style>light-heavy</bar-style>
+      </barline>
+    </measure>
+  </part>
+  <!--=========================== Part 3 ===========================-->
+  <part id="P38ef5643fcad2441897e766398cd97d7">
+    <!--========================= Measure 1 ==========================-->
+    <measure implicit="no" number="1">
+      <attributes>
+        <divisions>10080</divisions>
+        <time>
+          <beats>4</beats>
+          <beat-type>4</beat-type>
+        </time>
+        <clef>
+          <sign>G</sign>
+          <line>2</line>
+        </clef>
+        <transpose>
+          <diatonic>-1</diatonic>
+          <chromatic>-2</chromatic>
+        </transpose>
+      </attributes>
+      <direction>
+        <direction-type>
+          <words />
+        </direction-type>
+        <sound tempo="130" />
+      </direction>
+      <note>
+        <rest measure="yes" />
+        <duration>40320</duration>
+      </note>
+    </measure>
+    <!--========================= Measure 2 ==========================-->
+    <measure implicit="no" number="2">
+      <note dynamics="111.11">
+        <pitch>
+          <step>E</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>5040</duration>
+        <type>eighth</type>
+      </note>
+      <note>
+        <rest />
+        <duration>35280</duration>
+        <type>half</type>
+        <dot />
+        <dot />
+      </note>
+    </measure>
+    <!--========================= Measure 3 ==========================-->
+    <measure implicit="no" number="3">
+      <note>
+        <rest />
+        <duration>20160</duration>
+        <type>half</type>
+      </note>
+      <note dynamics="111.11">
+        <pitch>
+          <step>B</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>15120</duration>
+        <type>quarter</type>
+        <dot />
+      </note>
+      <note>
+        <rest />
+        <duration>5040</duration>
+        <type>eighth</type>
       </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>

@@ -1,4 +1,6 @@
 Flask
 Flask-Cors
-basic-pitch
+git+https://github.com/openmirlab/mt3-infer.git@2ea7d3ebbce9ea7bb65110a779e59ac357f2d7e4#egg=mt3-infer
+huggingface-hub
+transformers==4.43.4
 music21

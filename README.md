@@ -19,7 +19,7 @@ produce sheet music. Everything else supports or extends that.
 
 ### Essential
 1. The user can upload a WAV file containing one clear melody.
-2. The system detects the pitches and timing of the notes using Basic Pitch, then generates sheet music and
+2. The system detects instruments, pitches, and timing using YourMT3+, then generates sheet music and
 displays it on screen. The generated sheet music is the main expected outcome of the
 project.
 3. The user can export it as a PDF, which we produce with music21.
@@ -45,8 +45,7 @@ depends on finding tools that make it feasible
 Our project will be a web app using the following technologies:
 1. **Frontend**: React. This has been decided
 2. **Transcription Language / Backend**: Python. This has been decided
-3. **Pitch detection**: Basic Pitch, Spotify's open-source transcription library. It converts audio files to MIDI. We tested it and
-the results were acceptable.
+3. **Transcription**: YourMT3+, a multi-instrument audio-to-MIDI model. It emits MIDI parts with detected General MIDI programs.
 4. **Notation and export**: music21, It converts MIDI to MusicXML. We tested it and the results were acceptable.
 5. **Input format**: WAV for the first version. This is decided.
 
@@ -64,8 +63,7 @@ The project breaks into six areas, running in order from upload to PDF. All thre
 members are currently on audio processing; one of us will move to the frontend soon.
 1. **Upload and interface (React)**. Accepts a WAV file, shows progress, and displays the
 result. Not started yet; one teammate will pick this up soon.
-2. **Pitch detection**. Finds which pitches are played and when. Working with Basic Pitch,
-though accuracy can improve.
+2. **Transcription**. Finds instruments, pitches, and timing with YourMT3+.
 3. **Note segmentation and rhythm**. Turns detected pitches into notes with clear start times
 and durations, snapped to rhythms like quarter and eighth notes. Needs investigation; we
 have not worked on it directly yet.
@@ -98,7 +96,7 @@ We have agreed on the project direction, and there have not been any disagreemen
 
 ### Decided
 - Sound to Score is a web application.
-- Transcription is written in Python, using Basic Pitch for pitch detection and music21 for notation and PDF export.
+- Transcription is written in Python, using YourMT3+ for audio-to-MIDI and music21 for notation and PDF export.
 - The first version accepts WAV files only.
 - Single-melody transcription is the core scope. Real-time microphone input and orchestral scores are out.
 - We have decided to focus on converting audio files into MIDI and then converting the MIDI into sheet music. We have also decided to initially use existing libraries rather

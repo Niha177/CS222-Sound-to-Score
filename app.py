@@ -1,125 +1,54 @@
-from pathlib import Path
-
 from flask import Flask, jsonify, request
-from flask_cors import CORS     # for connecting to react
-from basic_pitch.inference import predict_and_save
-from basic_pitch import ICASSP_2022_MODEL_PATH
-from music21 import converter, instrument as music21_instrument
+from flask_cors import CORS
+from huggingface_hub import hf_hub_download
+from music21 import converter
+import soundfile as sf
+import torch
+import pretty_midi
 from werkzeug.utils import secure_filename
+from mt3_infer.adapters.yourmt3 import YourMT3Adapter
+from mt3_infer.models.yourmt3.config.config import shared_cfg, audio_cfg, model_cfg
+from mt3_infer.models.yourmt3.inference_loader import _checkpoint_unpickling_module_alias
+from mt3_infer.models.yourmt3.model.ymt3 import YourMT3
+from mt3_infer.models.yourmt3.utils.task_manager import TaskManager
 
 app = Flask(__name__)
-CORS(app)               #allow requests
+CORS(app)  # lets the React dev server call this API
 
-PROJECT_ROOT = Path(__file__).resolve().parent
-SAMPLES_DIRECTORY = PROJECT_ROOT / "Samples"
-MIDI_DIRECTORY = PROJECT_ROOT / "MIDI output"
-SHEET_MUSIC_DIRECTORY = PROJECT_ROOT / "Sheet Music"
-
-# default note lengths are as per 120 BM 
-PRESETS = {
-    "piano":   {"onset_threshold": 0.8, "frame_threshold": 0.6, # tested
-                "minimum_frequency": 27,  "maximum_frequency": 4200},
-    "guitar":  {"onset_threshold": 0.7, "frame_threshold": 0.6,     # tested
-                "minimum_frequency": 65,"maximum_frequency": 1200}, 
-    "bass":    {"onset_threshold": 0.6, "frame_threshold": 0.6,     # tested
-                "minimum_frequency": 35, "maximum_frequency": 400},
-    "violin":  {"onset_threshold": 0.6, "frame_threshold": 0.6,     # tested - violin's volume does not start with an attack
-                "minimum_frequency": 170, "maximum_frequency": 2800},
-    "flute":   {"onset_threshold": 0.6, "frame_threshold": 0.6,     # tested - might need slight adjustments
-                "minimum_frequency": 130, "maximum_frequency": 2200},
-    "horn":   {"onset_threshold": 0.8, "frame_threshold": 0.6,      # tested
-                "minimum_frequency": 50, "maximum_frequency": 1000},
-    "default": {"onset_threshold": 0.8, "frame_threshold": 0.6,
-                "minimum_frequency": None, "maximum_frequency": None}
-}
-
-# These classes provide both the visible part name in MusicXML and the matching
-# MIDI instrument metadata.  Keep the keys aligned with the values sent by the
-# instrument picker in the React app.
-SHEET_MUSIC_INSTRUMENTS = {
-    "piano": music21_instrument.Piano,
-    "guitar": music21_instrument.AcousticGuitar,
-    "bass": music21_instrument.ElectricBass,
-    "violin": music21_instrument.Violin,
-    "flute": music21_instrument.Flute,
-    "horn": music21_instrument.Horn,
-    "default": music21_instrument.Instrument,
-}
+MIDI_DIRECTORY = "./MIDI output"
+SHEET_MUSIC_DIRECTORY = "./Sheet Music"
 
 
-def apply_sheet_music_instrument(score, selected_instrument):
-    """Replace Basic Pitch's Electric Piano metadata with the user's choice."""
-    instrument_class = SHEET_MUSIC_INSTRUMENTS[selected_instrument]
+# --- Load the model once, when the server starts ---
 
-    for part in score.parts:
-        existing_instruments = list(
-            part.recurse().getElementsByClass(music21_instrument.Instrument)
-        )
-        if existing_instruments:
-            for existing in existing_instruments:
-                selected = instrument_class()
-                if selected_instrument == "default":
-                    selected.instrumentName = "Instrument"
-                    selected.partName = "Instrument"
-                existing.activeSite.replace(existing, selected)
-        else:
-            selected = instrument_class()
-            if selected_instrument == "default":
-                selected.instrumentName = "Instrument"
-                selected.partName = "Instrument"
-            part.insert(0, selected)
+# Download the weights (cached after the first run)
+checkpoint_path = hf_hub_download(
+    repo_id="mimbres/YourMT3",
+    repo_type="space",
+    filename="amt/logs/2024/notask_all_cross_v6_xk2_amp0811_gm_ext_plus_nops_b72/checkpoints/model.ckpt",
+)
 
+# Build the model from the default settings - taken from the official HuggingFace Demo
+model = YourMT3(
+    audio_cfg=audio_cfg,
+    model_cfg=model_cfg,
+    shared_cfg=shared_cfg,
+    task_manager=TaskManager(task_name="mt3_full_plus"),
+    write_output_dir=".",  # makes the model set up its MIDI instrument table
+)
 
-def convert_to_sheet_music(file_path, instrument="default", tempo=120):
-    values = PRESETS.get(instrument, PRESETS["default"])
-    ONSET_THRESHOLD = values["onset_threshold"]
-    FRAME_THRESHOLD = values["frame_threshold"]
-    MIN_FREQ = values["minimum_frequency"]
-    MAX_FREQ = values["maximum_frequency"]
-    MIN_NOTE_LEN = 75 * (120 / tempo)
-    # Go down till 16th triplets. 75 ms is the default for 120 BPM
+# Read the checkpoint file and copy the weights into the model
+with _checkpoint_unpickling_module_alias():
+    checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+model.load_state_dict(checkpoint["state_dict"])
+
+# Give the finished model to the adapter
+adapter = YourMT3Adapter(model_key="ymt3plus")
+adapter.model = model.eval()
+adapter._model_loaded = True
 
 
-    # Basic Pitch refuses to overwrite an existing MIDI file, so re-uploading a
-    # file with the same name would fail. Remove the old output first.
-    midi_path = MIDI_DIRECTORY / f"{file_path.stem}_basic_pitch.mid"
-    midi_path.unlink(missing_ok=True)
-
-    # convert audio to MIDI. This pauses the program, we don't need a timer for music21
-    predict_and_save(
-        audio_path_list=[str(file_path)],
-        output_directory=str(MIDI_DIRECTORY),
-        save_midi=True,                
-        sonify_midi=False,             # render the MIDI a a .wav - False
-        save_model_outputs=False,      # save raw model activations as .npz (for debugging) - False
-        save_notes=False,              # save the note events as a .csv - False
-        model_or_model_path=ICASSP_2022_MODEL_PATH,    # which model to use
-        midi_tempo=tempo,
-        onset_threshold=ONSET_THRESHOLD,          # confidence needed to start a note (higher = fewer false notes)
-        frame_threshold=FRAME_THRESHOLD,          # confidence needed to keep a note sounding (higher = shorter/fewer notes)
-        minimum_frequency=MIN_FREQ,               # ignore anything below this pitch, in Hz
-        maximum_frequency=MAX_FREQ,               # ignore anything above this pitch, in Hz
-        minimum_note_length = MIN_NOTE_LEN,         # drop notes shorter than this, in ms (kills ghost notes)
-        multiple_pitch_bends = False,
-        melodia_trick=False,                      # disable the extra post-processing that can add harmonic notes
-    )
-
-    # Convert MIDI to MusicXML
-
-    # Parse and load the MIDI file into a Stream object
-    file_name = file_path.stem
-    score = converter.parse(str(MIDI_DIRECTORY / f"{file_name}_basic_pitch.mid"))
-
-    # Path.stem removes the final extension, so the displayed score title
-    # matches the uploaded audio filename without its file type.
-    score.metadata.title = file_name
-    apply_sheet_music_instrument(score, instrument)
-
-    # write a file
-    sheet_music_path = SHEET_MUSIC_DIRECTORY / f"{file_name}.musicxml"
-    score.write("musicxml", fp=str(sheet_music_path))
-    return sheet_music_path
-
+# --- API ---
 
 @app.route("/api/hello", methods=["GET", "POST"])
 def hello():
@@ -135,21 +64,16 @@ def hello():
 
 
 @app.route("/convert", methods=["POST"])
-def file_upload():
+def convert():
     if "file" not in request.files:
         return jsonify({"error": "No file uploaded"}), 400
 
     uploaded_file = request.files["file"]
-    if not uploaded_file.filename or not uploaded_file.filename.lower().endswith(".wav"):
+    # secure_filename strips path parts, so the name is safe to use in output paths
+    filename = secure_filename(uploaded_file.filename or "")
+    name, _, extension = filename.rpartition(".")  # "song.wav" -> "song"
+    if not name or extension.lower() != "wav":
         return jsonify({"error": "Please upload a WAV file"}), 400
-
-    filename = secure_filename(uploaded_file.filename)
-    if not filename:
-        return jsonify({"error": "Invalid filename"}), 400
-
-    instrument = request.form.get("instrument", "default").lower()
-    if instrument not in PRESETS:
-        return jsonify({"error": "Invalid instrument"}), 400
 
     try:
         tempo = int(request.form.get("tempo", 120))
@@ -159,24 +83,34 @@ def file_upload():
     if not 40 <= tempo <= 300:
         return jsonify({"error": "Tempo must be between 40 and 300 BPM"}), 400
 
-    SAMPLES_DIRECTORY.mkdir(exist_ok=True)
-    uploaded_file_path = SAMPLES_DIRECTORY / filename
-    uploaded_file.save(str(uploaded_file_path))
-
     try:
-        sheet_music_path = convert_to_sheet_music(
-            uploaded_file_path, instrument=instrument, tempo=tempo
-        )
-        #   Do something with this
+        # WAV -> numbers the model can read
+        audio, sample_rate = sf.read(uploaded_file)
+        if audio.ndim > 1:  # stereo -> mono
+            audio = audio.mean(axis=1)
+
+        # Audio -> MIDI
+        midi_path = f"{MIDI_DIRECTORY}/{name}.mid"
+        adapter.transcribe(audio, sr=sample_rate).save(midi_path)
+
+        midi = pretty_midi.PrettyMIDI(midi_path)
+        fixed = pretty_midi.PrettyMIDI(initial_tempo=tempo)
+        fixed.instruments = midi.instruments
+        fixed.write(midi_path)
+
+        # MIDI -> sheet music
+        sheet_music_path = f"{SHEET_MUSIC_DIRECTORY}/{name}.musicxml"
+        converter.parse(midi_path).write("musicxml", fp=sheet_music_path)
     except Exception as error:
         app.logger.exception("Could not convert %s", filename)
         return jsonify({"error": f"Conversion failed: {error}"}), 500
 
     return jsonify({
         "message": "Conversion complete!",
-        "uploaded_file": str(uploaded_file_path.relative_to(PROJECT_ROOT)),
-        "sheet_music_file": str(sheet_music_path.relative_to(PROJECT_ROOT)),
+        "midi_file": midi_path,
+        "sheet_music_file": sheet_music_path,
     })
 
+
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5001, debug=False)
+    app.run(port=5001)
