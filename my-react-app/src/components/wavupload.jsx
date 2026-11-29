@@ -51,7 +51,8 @@ export default function WavUploader({ onConvert }) {
 
   const [isConverting, setIsConverting] = useState(false);
 
-  const [tempo, setTempo] = useState(120);
+  // tempo in BPM. Empty string = let the backend use its default (120).
+  const [tempo, setTempo] = useState("");
 
   //for the drag and drop file effect
   const [isDragging, setIsDragging] = useState(false);
@@ -166,11 +167,21 @@ export default function WavUploader({ onConvert }) {
       return;
     }
 
+    // must match the backend's check in /convert (whole number, 40-300)
+    if (tempo !== "") {
+      const bpm = Number(tempo);
+
+      if (!Number.isInteger(bpm) || bpm < 40 || bpm > 300) {
+        setError("Tempo must be a whole number between 40 and 300 BPM.");
+        return;
+      }
+    }
+
     setIsConverting(true);
     setError(null);
 
     try {
-      await onConvert(file, { tempo });
+      await onConvert(file, tempo);
     } catch (conversionError) {
       setError(conversionError.message || "Conversion failed.");
     } finally {
@@ -194,21 +205,6 @@ export default function WavUploader({ onConvert }) {
         onChange={handleInputChange}
         hidden
       />
-
-      <div className="conversion-settings">
-        <label className="conversion-settings__field">
-          <span>Tempo (BPM)</span>
-          <input
-            type="number"
-            min="40"
-            max="300"
-            step="1"
-            value={tempo}
-            onChange={(event) => setTempo(event.target.value)}
-            disabled={isConverting}
-          />
-        </label>
-      </div>
 
 
 
@@ -262,6 +258,31 @@ export default function WavUploader({ onConvert }) {
               src={audioUrl}
             />
           )}
+
+
+          {/* tempo setting, sent to the backend with the file */}
+          <div className="tempo-field">
+            <label className="tempo-field__label" htmlFor="tempo-input">
+              Tempo (BPM)
+            </label>
+
+            <input
+              id="tempo-input"
+              className="tempo-field__input"
+              type="number"
+              min={40}
+              max={300}
+              step={1}
+              placeholder="120"
+              value={tempo}
+              onChange={(event) => setTempo(event.target.value)}
+              disabled={isConverting}
+            />
+
+            <span className="tempo-field__hint">
+              Leave blank for 120 BPM
+            </span>
+          </div>
 
 
           <div className="file-card__actions">
