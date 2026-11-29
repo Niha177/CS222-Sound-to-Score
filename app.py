@@ -5,15 +5,16 @@ from music21 import converter
 import soundfile as sf
 import torch
 import pretty_midi
-from werkzeug.utils import secure_filename
 from mt3_infer.adapters.yourmt3 import YourMT3Adapter
 from mt3_infer.models.yourmt3.config.config import shared_cfg, audio_cfg, model_cfg
 from mt3_infer.models.yourmt3.inference_loader import _checkpoint_unpickling_module_alias
 from mt3_infer.models.yourmt3.model.ymt3 import YourMT3
 from mt3_infer.models.yourmt3.utils.task_manager import TaskManager
+from frontend_routes import frontend_routes
 
 app = Flask(__name__)
 CORS(app)  # lets the React dev server call this API
+app.register_blueprint(frontend_routes)
 
 MIDI_DIRECTORY = "./MIDI output"
 SHEET_MUSIC_DIRECTORY = "./Sheet Music"
@@ -50,60 +51,29 @@ adapter._model_loaded = True
 
 # --- API ---
 
-@app.route("/api/hello", methods=["GET", "POST"])
-def hello():
-    """Simple connection check: echoes back whatever JSON the frontend sends."""
-    if request.method == "POST":
-        data = request.get_json(silent=True) or {}
-        return jsonify({
-            "message": "Hello from Flask!",
-            "received": data,
-        })
-
-    return jsonify({"message": "Hello from Flask!"})
-
-
 @app.route("/convert", methods=["POST"])
 def convert():
-    if "file" not in request.files:
-        return jsonify({"error": "No file uploaded"}), 400
-
     uploaded_file = request.files["file"]
-    # secure_filename strips path parts, so the name is safe to use in output paths
-    filename = secure_filename(uploaded_file.filename or "")
-    name, _, extension = filename.rpartition(".")  # "song.wav" -> "song"
-    if not name or extension.lower() != "wav":
-        return jsonify({"error": "Please upload a WAV file"}), 400
+    tempo = int(request.form.get("tempo", 120))
+    name = uploaded_file.filename.rsplit(".", 1)[0]  # "song.wav" -> "song"
 
-    try:
-        tempo = int(request.form.get("tempo", 120))
-    except (TypeError, ValueError):
-        return jsonify({"error": "Tempo must be a whole number"}), 400
+    # WAV -> numbers the model can read
+    audio, sample_rate = sf.read(uploaded_file)
+    if audio.ndim > 1:  # stereo -> mono
+        audio = audio.mean(axis=1)
 
-    if not 40 <= tempo <= 300:
-        return jsonify({"error": "Tempo must be between 40 and 300 BPM"}), 400
+    # Audio -> MIDI
+    midi_path = f"{MIDI_DIRECTORY}/{name}.mid"
+    adapter.transcribe(audio, sr=sample_rate).save(midi_path)
 
-    try:
-        # WAV -> numbers the model can read
-        audio, sample_rate = sf.read(uploaded_file)
-        if audio.ndim > 1:  # stereo -> mono
-            audio = audio.mean(axis=1)
+    midi = pretty_midi.PrettyMIDI(midi_path)
+    fixed = pretty_midi.PrettyMIDI(initial_tempo=tempo)
+    fixed.instruments = midi.instruments
+    fixed.write(midi_path)
 
-        # Audio -> MIDI
-        midi_path = f"{MIDI_DIRECTORY}/{name}.mid"
-        adapter.transcribe(audio, sr=sample_rate).save(midi_path)
-
-        midi = pretty_midi.PrettyMIDI(midi_path)
-        fixed = pretty_midi.PrettyMIDI(initial_tempo=tempo)
-        fixed.instruments = midi.instruments
-        fixed.write(midi_path)
-
-        # MIDI -> sheet music
-        sheet_music_path = f"{SHEET_MUSIC_DIRECTORY}/{name}.musicxml"
-        converter.parse(midi_path).write("musicxml", fp=sheet_music_path)
-    except Exception as error:
-        app.logger.exception("Could not convert %s", filename)
-        return jsonify({"error": f"Conversion failed: {error}"}), 500
+    # MIDI -> sheet music
+    sheet_music_path = f"{SHEET_MUSIC_DIRECTORY}/{name}.musicxml"
+    converter.parse(midi_path).write("musicxml", fp=sheet_music_path)
 
     return jsonify({
         "message": "Conversion complete!",
