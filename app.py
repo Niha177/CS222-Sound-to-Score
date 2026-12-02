@@ -1,11 +1,12 @@
 from pathlib import Path
 
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_file
 from flask_cors import CORS     # for connecting to react
 from basic_pitch.inference import predict_and_save
 from basic_pitch import ICASSP_2022_MODEL_PATH
 from music21 import converter, instrument as music21_instrument
 from werkzeug.utils import secure_filename
+import subprocess   #Allows backend to run external program
 
 app = Flask(__name__)
 CORS(app)               #allow requests
@@ -115,6 +116,15 @@ def convert_to_sheet_music(file_path, instrument="default", tempo=120):
     score.write("musicxml", fp=str(sheet_music_path))
     return sheet_music_path
 
+#PDF Conversion
+def convert_to_pdf(musicxml_path):
+    pdf_path = musicxml_path.with_suffix(".pdf")
+
+    subprocess.run(
+        ["mscore", "-o", str(pdf_path), str(musicxml_path)], 
+        check = True
+    )
+    return pdf_path
 
 @app.route("/convert", methods=["POST"])
 def file_upload():
@@ -149,16 +159,25 @@ def file_upload():
         sheet_music_path = convert_to_sheet_music(
             uploaded_file_path, instrument=instrument, tempo=tempo
         )
+        pdf_path = convert_to_pdf(sheet_music_path)
         #   Do something with this
     except Exception as error:
         app.logger.exception("Could not convert %s", filename)
         return jsonify({"error": f"Conversion failed: {error}"}), 500
 
-    return jsonify({
-        "message": "Conversion complete!",
-        "uploaded_file": str(uploaded_file_path.relative_to(PROJECT_ROOT)),
-        "sheet_music_file": str(sheet_music_path.relative_to(PROJECT_ROOT)),
-    })
+    #return jsonify({
+    #    "message": "Conversion complete!",
+    #    "uploaded_file": str(uploaded_file_path.relative_to(PROJECT_ROOT)),
+    #    "sheet_music_file": str(sheet_music_path.relative_to(PROJECT_ROOT)),
+    #    "pdf_file": str(pdf_path.relative_to(PROJECT_ROOT)),
+    #})
+
+    return send_file(
+        pdf_path,                                   #Identifies the file Flask should send
+        mimetype = "application/pdf",               #Notifies the browser that the reponse contains a PDF
+        as_attachment = False,                      #Allows browser to display the PDF instead of forcing a download
+        download_name = f"{pdf_path.stem}.pdf"      #Specifies file name for the response
+    )
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5001, debug=False)
