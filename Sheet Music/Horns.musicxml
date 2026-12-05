@@ -5,7 +5,7 @@
   <identification>
     <creator type="composer">Music21</creator>
     <encoding>
-      <encoding-date>2026-11-18</encoding-date>
+      <encoding-date>2026-11-22</encoding-date>
       <software>music21 v.10.5.0</software>
       <supports element="beam" type="yes" />
       <supports element="stem" type="yes" />
@@ -19,33 +19,33 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P3e37ce14ca50fc3b18158e5f075cd4b4">
-      <part-name>Horn</part-name>
-      <part-abbreviation>Hn</part-abbreviation>
-      <score-instrument id="I1a4d0cc7b1e694a8b3ea0b450d62fa67">
-        <instrument-name>Horn</instrument-name>
-        <instrument-abbreviation>Hn</instrument-abbreviation>
+    <score-part id="Pdfcaac2ef4a34d4645525dc6f2e3d073">
+      <part-name>Brass</part-name>
+      <part-abbreviation>Tpt</part-abbreviation>
+      <score-instrument id="I866097bb529f5fabbd2ae74e64c795dd">
+        <instrument-name>Trumpet</instrument-name>
+        <instrument-abbreviation>Tpt</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I1a4d0cc7b1e694a8b3ea0b450d62fa67">
+      <midi-instrument id="I866097bb529f5fabbd2ae74e64c795dd">
         <midi-channel>1</midi-channel>
-        <midi-program>61</midi-program>
+        <midi-program>57</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="P12836fe7db7dda3863153158da7884b4">
-      <part-name>Horn</part-name>
-      <part-abbreviation>Hn</part-abbreviation>
-      <score-instrument id="If2b30c1d7a53306b421d374e07d728b7">
-        <instrument-name>Horn</instrument-name>
-        <instrument-abbreviation>Hn</instrument-abbreviation>
+    <score-part id="Pf148d70f81a578bddca0b5c6a3803e4b">
+      <part-name>Reed</part-name>
+      <part-abbreviation>S Sax</part-abbreviation>
+      <score-instrument id="I92eabcaa50be65a22b2b44218696bfd4">
+        <instrument-name>Soprano Saxophone</instrument-name>
+        <instrument-abbreviation>S Sax</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="If2b30c1d7a53306b421d374e07d728b7">
+      <midi-instrument id="I92eabcaa50be65a22b2b44218696bfd4">
         <midi-channel>2</midi-channel>
-        <midi-program>61</midi-program>
+        <midi-program>65</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P3e37ce14ca50fc3b18158e5f075cd4b4">
+  <part id="Pdfcaac2ef4a34d4645525dc6f2e3d073">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -59,8 +59,8 @@
           <line>2</line>
         </clef>
         <transpose>
-          <diatonic>-4</diatonic>
-          <chromatic>-7</chromatic>
+          <diatonic>-1</diatonic>
+          <chromatic>-2</chromatic>
         </transpose>
       </attributes>
       <direction>
@@ -211,7 +211,7 @@
     </measure>
   </part>
   <!--=========================== Part 2 ===========================-->
-  <part id="P12836fe7db7dda3863153158da7884b4">
+  <part id="Pf148d70f81a578bddca0b5c6a3803e4b">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -225,8 +225,8 @@
           <line>2</line>
         </clef>
         <transpose>
-          <diatonic>-4</diatonic>
-          <chromatic>-7</chromatic>
+          <diatonic>-1</diatonic>
+          <chromatic>-2</chromatic>
         </transpose>
       </attributes>
       <direction>

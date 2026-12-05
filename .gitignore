@@ -3,3 +3,7 @@
 /models/
 /.hf-cache/
 /.mt3_checkpoints/
+
+# Python bytecode caches
+__pycache__/
+*.pyc

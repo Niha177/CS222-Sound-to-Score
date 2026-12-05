@@ -4,24 +4,11 @@ Kept apart from app.py so the transcription backend can change independently.
 """
 import os
 
-from flask import Blueprint, jsonify, request, send_from_directory
+from flask import Blueprint, send_from_directory
 
 frontend_routes = Blueprint("frontend_routes", __name__)
 
 SHEET_MUSIC_DIRECTORY = "./Sheet Music"  # must match app.py
-
-
-@frontend_routes.route("/api/hello", methods=["GET", "POST"])
-def hello():
-    """Simple connection check: echoes back whatever JSON the frontend sends."""
-    if request.method == "POST":
-        data = request.get_json(silent=True) or {}
-        return jsonify({
-            "message": "Hello from Flask!",
-            "received": data,
-        })
-
-    return jsonify({"message": "Hello from Flask!"})
 
 
 @frontend_routes.route("/api/sheet-music/<filename>")

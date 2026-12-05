@@ -1,4 +1,6 @@
+import os
 from pathlib import Path
+import shutil
 import subprocess
 
 from flask import Flask, jsonify, request, send_file
@@ -52,10 +54,72 @@ adapter.model = model.eval()
 adapter._model_loaded = True
 
 
+def _find_mscore():
+    """Locate the MuseScore command-line binary.
+
+    `mscore` must be on the PATH, but on macOS MuseScore ships as a .app bundle
+    so the command isn't always exposed. Fall back to the standard app locations
+    so PDF conversion works out of the box here.
+    """
+    on_path = shutil.which("mscore")
+    if on_path:
+        return on_path
+
+    candidates = [
+        Path("/Applications/MuseScore 4.app/Contents/MacOS/mscore"),
+        Path("/Applications/MuseScore 3.app/Contents/MacOS/mscore"),
+        Path("/Applications/MuseScore.app/Contents/MacOS/mscore"),
+    ]
+    for candidate in candidates:
+        if candidate.is_file() and os.access(candidate, os.X_OK):
+            return str(candidate)
+
+    return None
+
+
 def convert_to_pdf(musicxml_path):
-    """Render a MusicXML score to PDF with MuseScore."""
+    """Render a MusicXML score to PDF with MuseScore.
+
+    MuseScore's CLI on macOS intermittently aborts (SIGABRT) *after* it has
+    already written the output file, so we treat the written file — not the
+    subprocess exit code — as the source of truth. We only raise if the PDF is
+    genuinely missing/invalid.
+    """
+    mscore = _find_mscore()
+    if mscore is None:
+        raise FileNotFoundError(
+            "MuseScore is required to render the PDF but could not be found. "
+            "Install it or add `mscore` to your PATH."
+        )
+
     pdf_path = Path(musicxml_path).with_suffix(".pdf")
-    subprocess.run(["mscore", "-o", str(pdf_path), str(musicxml_path)], check=True)
+
+    # NOTE: check=False on purpose. MuseScore can exit 134 after writing a good
+    # PDF; using check=True would make us report failure for a fine file.
+    result = subprocess.run(
+        [mscore, "-o", str(pdf_path), str(musicxml_path)],
+        capture_output=True,
+    )
+
+    if not pdf_path.exists() or pdf_path.stat().st_size == 0:
+        # A real render failure (no PDF produced at all).
+        detail = (result.stderr or result.stdout or "").decode("utf-8", "replace")
+        pdf_path.unlink(missing_ok=True)
+        raise RuntimeError(
+            f"MuseScore exited {result.returncode} without producing a PDF: {detail.strip()[:300]}"
+        )
+
+    # The file was written; sanity-check it is an actual PDF, not a partial one.
+    with pdf_path.open("rb") as fh:
+        fh.seek(max(0, pdf_path.stat().st_size - 20))
+        has_eof = b"%%EOF" in fh.read()
+
+    if not has_eof:
+        pdf_path.unlink(missing_ok=True)
+        raise RuntimeError(
+            "MuseScore produced an incomplete PDF (missing EOF marker)."
+        )
+
     return pdf_path
 
 
@@ -92,11 +156,13 @@ def convert():
 
     # MIDI -> sheet music -> PDF
     sheet_music_path = f"{SHEET_MUSIC_DIRECTORY}/{name}.musicxml"
-    converter.parse(midi_path).write("musicxml", fp=sheet_music_path)
+    score = converter.parse(midi_path)
+    score.metadata.title = name  # title = audio filename without extension
+    score.write("musicxml", fp=sheet_music_path)
 
     try:
         pdf_path = convert_to_pdf(sheet_music_path)
-    except (OSError, subprocess.CalledProcessError) as error:
+    except (OSError, subprocess.CalledProcessError, RuntimeError) as error:
         app.logger.exception("Could not render %s as PDF", sheet_music_path)
         return jsonify({"error": f"PDF conversion failed: {error}"}), 500
 

@@ -5,7 +5,7 @@
   <identification>
     <creator type="composer">Music21</creator>
     <encoding>
-      <encoding-date>2026-11-18</encoding-date>
+      <encoding-date>2026-11-22</encoding-date>
       <software>music21 v.10.5.0</software>
       <supports element="beam" type="yes" />
       <supports element="stem" type="yes" />
@@ -19,21 +19,29 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="Paa60196e07577981eee55499ac5e75f7">
-      <part-name>Electric Bass</part-name>
-      <part-abbreviation>Elec b</part-abbreviation>
-      <score-instrument id="I0c6d70adff559b10819d36dc6c8e9391">
+    <score-part id="P3b73ecdc22cc4760e026c10ab74f0263">
+      <part-name>Bass</part-name>
+      <part-abbreviation>B</part-abbreviation>
+      <score-instrument id="Ifdc22a2bc4d3bb161a7f47d6700cd046">
+        <instrument-name>Bass</instrument-name>
+        <instrument-abbreviation>B</instrument-abbreviation>
+      </score-instrument>
+      <score-instrument id="Id83acb0fd3c58ff975e0b19bab6c0727">
         <instrument-name>Electric Bass</instrument-name>
         <instrument-abbreviation>Elec b</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I0c6d70adff559b10819d36dc6c8e9391">
+      <midi-instrument id="Ifdc22a2bc4d3bb161a7f47d6700cd046">
         <midi-channel>1</midi-channel>
+        <midi-program>54</midi-program>
+      </midi-instrument>
+      <midi-instrument id="Id83acb0fd3c58ff975e0b19bab6c0727">
+        <midi-channel>2</midi-channel>
         <midi-program>34</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="Paa60196e07577981eee55499ac5e75f7">
+  <part id="P3b73ecdc22cc4760e026c10ab74f0263">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -70,7 +78,7 @@
         </pitch>
         <duration>10080</duration>
         <tie type="start" />
-        <instrument id="I0c6d70adff559b10819d36dc6c8e9391" />
+        <instrument id="Id83acb0fd3c58ff975e0b19bab6c0727" />
         <type>quarter</type>
         <notations>
           <tied type="start" />
@@ -83,7 +91,7 @@
         </pitch>
         <duration>2520</duration>
         <tie type="stop" />
-        <instrument id="I0c6d70adff559b10819d36dc6c8e9391" />
+        <instrument id="Id83acb0fd3c58ff975e0b19bab6c0727" />
         <type>16th</type>
         <notations>
           <tied type="stop" />
@@ -100,7 +108,7 @@
           <octave>3</octave>
         </pitch>
         <duration>5040</duration>
-        <instrument id="I0c6d70adff559b10819d36dc6c8e9391" />
+        <instrument id="Id83acb0fd3c58ff975e0b19bab6c0727" />
         <type>eighth</type>
       </note>
       <note dynamics="111.11">
@@ -109,7 +117,7 @@
           <octave>3</octave>
         </pitch>
         <duration>5040</duration>
-        <instrument id="I0c6d70adff559b10819d36dc6c8e9391" />
+        <instrument id="Id83acb0fd3c58ff975e0b19bab6c0727" />
         <type>eighth</type>
       </note>
       <note>
@@ -123,7 +131,7 @@
           <octave>3</octave>
         </pitch>
         <duration>5040</duration>
-        <instrument id="I0c6d70adff559b10819d36dc6c8e9391" />
+        <instrument id="Id83acb0fd3c58ff975e0b19bab6c0727" />
         <type>eighth</type>
       </note>
       <note>
@@ -137,7 +145,7 @@
           <octave>3</octave>
         </pitch>
         <duration>5040</duration>
-        <instrument id="I0c6d70adff559b10819d36dc6c8e9391" />
+        <instrument id="Id83acb0fd3c58ff975e0b19bab6c0727" />
         <type>eighth</type>
       </note>
     </measure>
@@ -149,7 +157,7 @@
           <octave>3</octave>
         </pitch>
         <duration>15120</duration>
-        <instrument id="I0c6d70adff559b10819d36dc6c8e9391" />
+        <instrument id="Id83acb0fd3c58ff975e0b19bab6c0727" />
         <type>quarter</type>
         <dot />
       </note>
@@ -164,7 +172,7 @@
           <octave>2</octave>
         </pitch>
         <duration>15120</duration>
-        <instrument id="I0c6d70adff559b10819d36dc6c8e9391" />
+        <instrument id="Id83acb0fd3c58ff975e0b19bab6c0727" />
         <type>quarter</type>
         <dot />
       </note>

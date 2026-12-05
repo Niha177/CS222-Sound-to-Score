@@ -1,79 +1,26 @@
 import WavUploader from "./components/wavupload.jsx";
 import PdfDownload from "./components/pdfDownload.jsx"
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 
 export default function App() {
 
-  //------------------FLASK API CONNECTION HERE-----------------------------
-
-  const [serverMessage, setServerMessage] = useState("connecting to flask");
-
-  useEffect(()=> {
-
-    async function testServer() {
-      try {
-        // send a simple JSON message to Flask and read its JSON reply
-        
-        const res = await fetch("/api/hello", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: "Hello from React!" }),
-        });
-
-        if (!res.ok) {
-          throw new Error(`Server responded with ${res.status}`);
-        }
-
-        const data = await res.json();
-
-        setServerMessage(data.message);
-
-        console.log("Flask replied:", data);
-
-      } catch (err) {
-        setServerMessage("could not connect to flask");
-        console.log("error connecting to flask:", err);
-      }
-    }
-
-    
-    
-    testServer();
-
-
-  }, [])
-
-
-
-  //-----------------------------------------------------------------------
-
- // const [file, setFile] = useState(null);
-
-
-  //const [audioUrl, setAudioUrl] = useState(null);
-
   const USE_MOCK = false; //set to true to fake the conversion without the backend
 
-  const[data, setData] = useState(null)
-  const[success, setSuccess] = useState(false)
-  const[result, setResult] = useState(null) // JSON reply from /convert
-
+  const [data, setData] = useState(null) // object URL of the returned PDF
+  const [success, setSuccess] = useState(false)
 
 
   async function handleConvert(file, tempo) {
 
     setSuccess(false);
-    setResult(null);
 
     if (USE_MOCK) {
 
-
       await new Promise((resolve) => setTimeout(resolve, 2000));
 
-      setSuccess(true); //STATE
-      setData("/Test_Files/TESTING.pdf")
-
+      setSuccess(true);
+      setData("/Test_Files/TESTING.pdf");
 
       return;
     }
@@ -87,9 +34,6 @@ export default function App() {
       formData.append("tempo", tempo);
     }
 
-    // TODO: send the user's instrument once there's a picker in the UI
-    // formData.append("instrument", "piano");
-
     let response;
 
     try {
@@ -102,16 +46,18 @@ export default function App() {
       throw new Error("Could not reach the server. Is the backend running on port 5001?");
     }
 
-    const reply = await response.json().catch(() => ({}));
-
+    // The backend returns either a PDF (200) or a JSON error (400/500).
     if (!response.ok) {
+      const reply = await response.json().catch(() => ({}));
       throw new Error(reply.error || "Conversion failed.");
     }
 
-    console.log("Conversion result:", reply);
-
-    setResult(reply);
-    setSuccess(true); //STATE
+    // On success the body is the finished PDF, so read it as a blob and hand
+    // it to the browser as an object URL that PdfDownload can preview/download.
+    const pdfBlob = await response.blob();
+    if (data) URL.revokeObjectURL(data); // free the previous URL
+    setData(URL.createObjectURL(pdfBlob));
+    setSuccess(true);
   }
 
 
@@ -136,58 +82,13 @@ export default function App() {
         Upload a recording of a single melody to turn it into sheet music.
       </p>
 
-      {/* backend connection status */}
-      <p style={{ margin: "0 0 16px", color: "#64748b", fontSize: "0.85rem" }}>
-        Server: {serverMessage}
-      </p>
-
       <WavUploader 
         onConvert={handleConvert} 
 
-
       />
 
-     
-       {/* mock mode still shows the test PDF */}
-       {success && USE_MOCK && <PdfDownload data={data}/>}
-
-       {/* real backend: show what it returned.
-           TODO: swap for PdfDownload once the backend produces a PDF */}
-       {success && result && (
-        <div
-          style={{
-            marginTop: "24px",
-            padding: "16px",
-            width: "100%",
-            maxWidth: "520px",
-            boxSizing: "border-box",
-            borderRadius: "12px",
-            background: "#ecfdf5",
-            color: "#065f46",
-          }}
-        >
-          <p style={{ margin: "0 0 6px", fontWeight: 600 }}>{result.message}</p>
-          <p style={{ margin: "0 0 12px", fontSize: "0.9rem" }}>
-            Download the score, then open it in MuseScore (or another notation
-            app) to view, play or print it.
-          </p>
-          <a
-            href={`/api/sheet-music/${encodeURIComponent(result.sheet_music_file.split("/").pop())}`}
-            download
-            style={{
-              display: "inline-block",
-              padding: "10px 16px",
-              borderRadius: "8px",
-              background: "#047857",
-              color: "#ffffff",
-              fontWeight: 600,
-              textDecoration: "none",
-            }}
-          >
-            Download sheet music (.musicxml)
-          </a>
-        </div>
-       )}
+       {/* show the finished PDF (mock mode uses the bundled test PDF) */}
+       {success && data && <PdfDownload data={data}/>}
 
     </main>
   );

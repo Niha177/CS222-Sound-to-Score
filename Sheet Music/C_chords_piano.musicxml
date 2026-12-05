@@ -5,7 +5,7 @@
   <identification>
     <creator type="composer">Music21</creator>
     <encoding>
-      <encoding-date>2026-11-18</encoding-date>
+      <encoding-date>2026-11-22</encoding-date>
       <software>music21 v.10.5.0</software>
       <supports element="beam" type="yes" />
       <supports element="stem" type="yes" />
@@ -19,21 +19,41 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P39710025e9ffb253c4f65b2612474353">
-      <part-name>Piano</part-name>
+    <score-part id="P44f356f2497671bfff573aea3d8614d3">
+      <part-name>Acoustic Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="Ibd5ea0967a5b2c197bb5e416ab182273">
-        <instrument-name>Piano</instrument-name>
+      <score-instrument id="Iea59b42d06ae8b50cbdd063d5e473892">
+        <instrument-name>Acoustic Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="Ibd5ea0967a5b2c197bb5e416ab182273">
+      <midi-instrument id="Iea59b42d06ae8b50cbdd063d5e473892">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
+    <score-part id="Pc267f63e9a6f5f718fac4f3fbdb9e951">
+      <part-name>Bass</part-name>
+      <part-abbreviation>B</part-abbreviation>
+      <score-instrument id="Ib8cfa3bd78645b283c19ef7c1dbaa6cd">
+        <instrument-name>Bass</instrument-name>
+        <instrument-abbreviation>B</instrument-abbreviation>
+      </score-instrument>
+      <score-instrument id="I1dac6aa33f3c0464e5172a3831530304">
+        <instrument-name>Electric Bass</instrument-name>
+        <instrument-abbreviation>Elec b</instrument-abbreviation>
+      </score-instrument>
+      <midi-instrument id="Ib8cfa3bd78645b283c19ef7c1dbaa6cd">
+        <midi-channel>2</midi-channel>
+        <midi-program>54</midi-program>
+      </midi-instrument>
+      <midi-instrument id="I1dac6aa33f3c0464e5172a3831530304">
+        <midi-channel>3</midi-channel>
+        <midi-program>34</midi-program>
+      </midi-instrument>
+    </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P39710025e9ffb253c4f65b2612474353">
+  <part id="P44f356f2497671bfff573aea3d8614d3">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -69,7 +89,7 @@
           <octave>3</octave>
         </pitch>
         <duration>37800</duration>
-        <instrument id="Ibd5ea0967a5b2c197bb5e416ab182273" />
+        <instrument id="Iea59b42d06ae8b50cbdd063d5e473892" />
         <type>half</type>
         <dot />
         <dot />
@@ -82,7 +102,7 @@
           <octave>3</octave>
         </pitch>
         <duration>37800</duration>
-        <instrument id="Ibd5ea0967a5b2c197bb5e416ab182273" />
+        <instrument id="Iea59b42d06ae8b50cbdd063d5e473892" />
         <type>half</type>
         <dot />
         <dot />
@@ -95,7 +115,7 @@
           <octave>3</octave>
         </pitch>
         <duration>37800</duration>
-        <instrument id="Ibd5ea0967a5b2c197bb5e416ab182273" />
+        <instrument id="Iea59b42d06ae8b50cbdd063d5e473892" />
         <type>half</type>
         <dot />
         <dot />
@@ -115,7 +135,7 @@
           <octave>2</octave>
         </pitch>
         <duration>37800</duration>
-        <instrument id="Ibd5ea0967a5b2c197bb5e416ab182273" />
+        <instrument id="Iea59b42d06ae8b50cbdd063d5e473892" />
         <voice>1</voice>
         <type>half</type>
         <dot />
@@ -129,7 +149,7 @@
           <octave>3</octave>
         </pitch>
         <duration>37800</duration>
-        <instrument id="Ibd5ea0967a5b2c197bb5e416ab182273" />
+        <instrument id="Iea59b42d06ae8b50cbdd063d5e473892" />
         <voice>1</voice>
         <type>half</type>
         <dot />
@@ -152,7 +172,7 @@
         </pitch>
         <duration>40320</duration>
         <tie type="start" />
-        <instrument id="Ibd5ea0967a5b2c197bb5e416ab182273" />
+        <instrument id="Iea59b42d06ae8b50cbdd063d5e473892" />
         <voice>2</voice>
         <type>whole</type>
         <notations>
@@ -168,7 +188,7 @@
           <octave>2</octave>
         </pitch>
         <duration>37800</duration>
-        <instrument id="Ibd5ea0967a5b2c197bb5e416ab182273" />
+        <instrument id="Iea59b42d06ae8b50cbdd063d5e473892" />
         <type>half</type>
         <dot />
         <dot />
@@ -181,7 +201,7 @@
           <octave>2</octave>
         </pitch>
         <duration>37800</duration>
-        <instrument id="Ibd5ea0967a5b2c197bb5e416ab182273" />
+        <instrument id="Iea59b42d06ae8b50cbdd063d5e473892" />
         <type>half</type>
         <dot />
         <dot />
@@ -194,7 +214,7 @@
           <octave>3</octave>
         </pitch>
         <duration>37800</duration>
-        <instrument id="Ibd5ea0967a5b2c197bb5e416ab182273" />
+        <instrument id="Iea59b42d06ae8b50cbdd063d5e473892" />
         <type>half</type>
         <dot />
         <dot />
@@ -207,7 +227,7 @@
         </pitch>
         <duration>3360</duration>
         <tie type="stop" />
-        <instrument id="Ibd5ea0967a5b2c197bb5e416ab182273" />
+        <instrument id="Iea59b42d06ae8b50cbdd063d5e473892" />
         <type>eighth</type>
         <time-modification>
           <actual-notes>3</actual-notes>
@@ -243,7 +263,7 @@
           <octave>2</octave>
         </pitch>
         <duration>37800</duration>
-        <instrument id="Ibd5ea0967a5b2c197bb5e416ab182273" />
+        <instrument id="Iea59b42d06ae8b50cbdd063d5e473892" />
         <type>half</type>
         <dot />
         <dot />
@@ -256,7 +276,7 @@
           <octave>2</octave>
         </pitch>
         <duration>37800</duration>
-        <instrument id="Ibd5ea0967a5b2c197bb5e416ab182273" />
+        <instrument id="Iea59b42d06ae8b50cbdd063d5e473892" />
         <type>half</type>
         <dot />
         <dot />
@@ -269,7 +289,7 @@
           <octave>3</octave>
         </pitch>
         <duration>37800</duration>
-        <instrument id="Ibd5ea0967a5b2c197bb5e416ab182273" />
+        <instrument id="Iea59b42d06ae8b50cbdd063d5e473892" />
         <type>half</type>
         <dot />
         <dot />
@@ -279,6 +299,56 @@
         <rest />
         <duration>2520</duration>
         <type>16th</type>
+      </note>
+      <barline location="right">
+        <bar-style>light-heavy</bar-style>
+      </barline>
+    </measure>
+  </part>
+  <!--=========================== Part 2 ===========================-->
+  <part id="Pc267f63e9a6f5f718fac4f3fbdb9e951">
+    <!--========================= Measure 1 ==========================-->
+    <measure implicit="no" number="1">
+      <attributes>
+        <divisions>10080</divisions>
+        <time>
+          <beats>4</beats>
+          <beat-type>4</beat-type>
+        </time>
+        <clef>
+          <sign>F</sign>
+          <line>4</line>
+        </clef>
+      </attributes>
+      <direction>
+        <direction-type>
+          <words />
+        </direction-type>
+        <sound tempo="120" />
+      </direction>
+      <note>
+        <rest measure="yes" />
+        <duration>40320</duration>
+      </note>
+    </measure>
+    <!--========================= Measure 2 ==========================-->
+    <measure implicit="no" number="2">
+      <note dynamics="111.11">
+        <pitch>
+          <step>C</step>
+          <octave>2</octave>
+        </pitch>
+        <duration>2520</duration>
+        <instrument id="I1dac6aa33f3c0464e5172a3831530304" />
+        <type>16th</type>
+      </note>
+      <note>
+        <rest />
+        <duration>37800</duration>
+        <type>half</type>
+        <dot />
+        <dot />
+        <dot />
       </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>

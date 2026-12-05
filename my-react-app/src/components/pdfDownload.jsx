@@ -1,19 +1,10 @@
-import { useEffect, useRef, useState } from "react";
-import { usePDF } from "react-to-pdf";
-
 export default function PdfDownload({data}) {
-
-    
-    //using temp pdf for now
-
-   
-
 
     return(
 
         <div style={{ width: "100%", maxWidth: "900px" }}>
 
-      <h1>Enjoy Your Music!</h1>
+      <h1>Download Your Score</h1>
 
 
       <a
