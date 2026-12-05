@@ -1,4 +1,7 @@
-from flask import Flask, jsonify, request
+from pathlib import Path
+import subprocess
+
+from flask import Flask, jsonify, request, send_file
 from flask_cors import CORS
 from huggingface_hub import hf_hub_download
 from music21 import converter
@@ -49,13 +52,29 @@ adapter.model = model.eval()
 adapter._model_loaded = True
 
 
+def convert_to_pdf(musicxml_path):
+    """Render a MusicXML score to PDF with MuseScore."""
+    pdf_path = Path(musicxml_path).with_suffix(".pdf")
+    subprocess.run(["mscore", "-o", str(pdf_path), str(musicxml_path)], check=True)
+    return pdf_path
+
+
 # --- API ---
 
 @app.route("/convert", methods=["POST"])
 def convert():
+    if "file" not in request.files:
+        return jsonify({"error": "No file uploaded"}), 400
+
     uploaded_file = request.files["file"]
-    tempo = int(request.form.get("tempo", 120))
-    name = uploaded_file.filename.rsplit(".", 1)[0]  # "song.wav" -> "song"
+    if not uploaded_file.filename:
+        return jsonify({"error": "No file selected"}), 400
+
+    try:
+        tempo = int(request.form.get("tempo", 120))
+    except (TypeError, ValueError):
+        return jsonify({"error": "Tempo must be a whole number"}), 400
+    name = Path(uploaded_file.filename).stem
 
     # WAV -> numbers the model can read
     audio, sample_rate = sf.read(uploaded_file)
@@ -71,15 +90,22 @@ def convert():
     fixed.instruments = midi.instruments
     fixed.write(midi_path)
 
-    # MIDI -> sheet music
+    # MIDI -> sheet music -> PDF
     sheet_music_path = f"{SHEET_MUSIC_DIRECTORY}/{name}.musicxml"
     converter.parse(midi_path).write("musicxml", fp=sheet_music_path)
 
-    return jsonify({
-        "message": "Conversion complete!",
-        "midi_file": midi_path,
-        "sheet_music_file": sheet_music_path,
-    })
+    try:
+        pdf_path = convert_to_pdf(sheet_music_path)
+    except (OSError, subprocess.CalledProcessError) as error:
+        app.logger.exception("Could not render %s as PDF", sheet_music_path)
+        return jsonify({"error": f"PDF conversion failed: {error}"}), 500
+
+    return send_file(
+        pdf_path,
+        mimetype="application/pdf",
+        as_attachment=False,
+        download_name=f"{pdf_path.stem}.pdf",
+    )
 
 
 if __name__ == "__main__":
