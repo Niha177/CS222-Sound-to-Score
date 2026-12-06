@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE score-partwise  PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
 <score-partwise version="4.0">
-  <movement-title>Music21 Fragment</movement-title>
+  <work>
+    <work-title>Flute</work-title>
+  </work>
+  <movement-title>Flute</movement-title>
   <identification>
     <creator type="composer">Music21</creator>
     <encoding>
-      <encoding-date>2026-11-22</encoding-date>
+      <encoding-date>2026-12-05</encoding-date>
       <software>music21 v.10.5.0</software>
       <supports element="beam" type="yes" />
       <supports element="stem" type="yes" />
@@ -19,61 +22,61 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="Pfe601a30e7a1585a0bfbfb467c35a531">
+    <score-part id="P0b43252a4994463920e77571d32bae46">
       <part-name>Guitar (distortion)</part-name>
       <part-abbreviation>Ac Gtr</part-abbreviation>
-      <score-instrument id="Ice5ec25a2c79ca05c5a9b78e2545c025">
+      <score-instrument id="I1fcef7fcf0f193f2196df96e7aca6b39">
         <instrument-name>Guitar (distortion)</instrument-name>
         <instrument-abbreviation>Ac Gtr</instrument-abbreviation>
       </score-instrument>
-      <score-instrument id="I4de4b8fb147113d6fc37335abfe97318">
+      <score-instrument id="I957a561916a7054adeb8259ca38749e9">
         <instrument-name>Electric Guitar</instrument-name>
         <instrument-abbreviation>Elec Gtr</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="Ice5ec25a2c79ca05c5a9b78e2545c025">
+      <midi-instrument id="I1fcef7fcf0f193f2196df96e7aca6b39">
         <midi-channel>1</midi-channel>
         <midi-program>25</midi-program>
       </midi-instrument>
-      <midi-instrument id="I4de4b8fb147113d6fc37335abfe97318">
+      <midi-instrument id="I957a561916a7054adeb8259ca38749e9">
         <midi-channel>2</midi-channel>
         <midi-program>31</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="P425c6990e87dfa7cf5fd86b1f7e0ddef">
+    <score-part id="P401e7a9f615372772d40efc541e1775f">
       <part-name>Bass</part-name>
       <part-abbreviation>B</part-abbreviation>
-      <score-instrument id="I2cc85c8cb3731e2c3aecd25346ea332a">
+      <score-instrument id="I29a0c87971434a7903b1d8453540177f">
         <instrument-name>Bass</instrument-name>
         <instrument-abbreviation>B</instrument-abbreviation>
       </score-instrument>
-      <score-instrument id="I9b85dab757dbce98c1880aea2cecb4f5">
+      <score-instrument id="I5f756a319e933c9badd3b27a98772f10">
         <instrument-name>Electric Bass</instrument-name>
         <instrument-abbreviation>Elec b</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I2cc85c8cb3731e2c3aecd25346ea332a">
+      <midi-instrument id="I29a0c87971434a7903b1d8453540177f">
         <midi-channel>3</midi-channel>
         <midi-program>54</midi-program>
       </midi-instrument>
-      <midi-instrument id="I9b85dab757dbce98c1880aea2cecb4f5">
+      <midi-instrument id="I5f756a319e933c9badd3b27a98772f10">
         <midi-channel>4</midi-channel>
         <midi-program>34</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="P38ef5643fcad2441897e766398cd97d7">
+    <score-part id="Pc00385c7bba578c534a7e98588357c69">
       <part-name>Reed</part-name>
       <part-abbreviation>S Sax</part-abbreviation>
-      <score-instrument id="I35d70c950ff51a153fcb80db61e1f936">
+      <score-instrument id="I3e9583a5d51891698c3b3cbbb85b1c52">
         <instrument-name>Soprano Saxophone</instrument-name>
         <instrument-abbreviation>S Sax</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I35d70c950ff51a153fcb80db61e1f936">
+      <midi-instrument id="I3e9583a5d51891698c3b3cbbb85b1c52">
         <midi-channel>5</midi-channel>
         <midi-program>65</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="Pfe601a30e7a1585a0bfbfb467c35a531">
+  <part id="P0b43252a4994463920e77571d32bae46">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -115,7 +118,7 @@
           <octave>5</octave>
         </pitch>
         <duration>5040</duration>
-        <instrument id="I4de4b8fb147113d6fc37335abfe97318" />
+        <instrument id="I957a561916a7054adeb8259ca38749e9" />
         <type>eighth</type>
       </note>
       <note dynamics="111.11">
@@ -124,7 +127,7 @@
           <octave>5</octave>
         </pitch>
         <duration>5040</duration>
-        <instrument id="I4de4b8fb147113d6fc37335abfe97318" />
+        <instrument id="I957a561916a7054adeb8259ca38749e9" />
         <type>eighth</type>
       </note>
       <note>
@@ -138,7 +141,7 @@
           <octave>5</octave>
         </pitch>
         <duration>5040</duration>
-        <instrument id="I4de4b8fb147113d6fc37335abfe97318" />
+        <instrument id="I957a561916a7054adeb8259ca38749e9" />
         <type>eighth</type>
       </note>
       <note>
@@ -152,7 +155,7 @@
           <octave>5</octave>
         </pitch>
         <duration>5040</duration>
-        <instrument id="I4de4b8fb147113d6fc37335abfe97318" />
+        <instrument id="I957a561916a7054adeb8259ca38749e9" />
         <type>eighth</type>
       </note>
     </measure>
@@ -164,7 +167,7 @@
           <octave>5</octave>
         </pitch>
         <duration>10080</duration>
-        <instrument id="I4de4b8fb147113d6fc37335abfe97318" />
+        <instrument id="I957a561916a7054adeb8259ca38749e9" />
         <type>quarter</type>
       </note>
       <note>
@@ -179,7 +182,7 @@
     </measure>
   </part>
   <!--=========================== Part 2 ===========================-->
-  <part id="P425c6990e87dfa7cf5fd86b1f7e0ddef">
+  <part id="P401e7a9f615372772d40efc541e1775f">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -218,7 +221,7 @@
           <octave>2</octave>
         </pitch>
         <duration>5040</duration>
-        <instrument id="I9b85dab757dbce98c1880aea2cecb4f5" />
+        <instrument id="I5f756a319e933c9badd3b27a98772f10" />
         <type>eighth</type>
       </note>
       <note dynamics="111.11">
@@ -227,7 +230,7 @@
           <octave>2</octave>
         </pitch>
         <duration>7560</duration>
-        <instrument id="I9b85dab757dbce98c1880aea2cecb4f5" />
+        <instrument id="I5f756a319e933c9badd3b27a98772f10" />
         <type>eighth</type>
         <dot />
         <stem>up</stem>
@@ -239,7 +242,7 @@
           <octave>2</octave>
         </pitch>
         <duration>7560</duration>
-        <instrument id="I9b85dab757dbce98c1880aea2cecb4f5" />
+        <instrument id="I5f756a319e933c9badd3b27a98772f10" />
         <type>eighth</type>
         <dot />
         <stem>up</stem>
@@ -251,7 +254,7 @@
           <octave>2</octave>
         </pitch>
         <duration>5040</duration>
-        <instrument id="I9b85dab757dbce98c1880aea2cecb4f5" />
+        <instrument id="I5f756a319e933c9badd3b27a98772f10" />
         <type>eighth</type>
         <beam number="1">end</beam>
       </note>
@@ -264,7 +267,7 @@
           <octave>2</octave>
         </pitch>
         <duration>10080</duration>
-        <instrument id="I9b85dab757dbce98c1880aea2cecb4f5" />
+        <instrument id="I5f756a319e933c9badd3b27a98772f10" />
         <type>quarter</type>
       </note>
       <note>
@@ -279,7 +282,7 @@
     </measure>
   </part>
   <!--=========================== Part 3 ===========================-->
-  <part id="P38ef5643fcad2441897e766398cd97d7">
+  <part id="Pc00385c7bba578c534a7e98588357c69">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
