@@ -1,5 +1,6 @@
 import WavUploader from "./components/wavupload.jsx";
 import PdfDownload from "./components/pdfDownload.jsx"
+import MusicXmlDownload from "./components/musicXmlDownload.jsx";
 import { useState } from "react";
 
 
@@ -7,7 +8,9 @@ export default function App() {
 
   const USE_MOCK = false; //set to true to fake the conversion without the backend
 
-  const [data, setData] = useState(null) // object URL of the returned PDF
+  const [data, setData] = useState(null) // object URL of the returned PDF or MusicXML
+  const [isPdf, setIsPdf] = useState(true) // false when the backend fell back to MusicXML
+  const [xmlName, setXmlName] = useState("sheet-music.musicxml")
   const [success, setSuccess] = useState(false)
 
 
@@ -20,6 +23,7 @@ export default function App() {
       await new Promise((resolve) => setTimeout(resolve, 2000));
 
       setSuccess(true);
+      setIsPdf(true);
       setData("/Test_Files/TESTING.pdf");
 
       return;
@@ -52,11 +56,14 @@ export default function App() {
       throw new Error(reply.error || "Conversion failed.");
     }
 
-    // On success the body is the finished PDF, so read it as a blob and hand
-    // it to the browser as an object URL that PdfDownload can preview/download.
-    const pdfBlob = await response.blob();
+    // On success the body is the finished file: a PDF, or the MusicXML when
+    // the server couldn't make a PDF. Hand it to the browser as an object URL.
+    const fileIsPdf = (response.headers.get("Content-Type") || "").includes("application/pdf");
+    const resultBlob = await response.blob();
     if (data) URL.revokeObjectURL(data); // free the previous URL
-    setData(URL.createObjectURL(pdfBlob));
+    setData(URL.createObjectURL(resultBlob));
+    setIsPdf(fileIsPdf);
+    setXmlName(`${file.name.replace(/\.[^.]+$/, "")}.musicxml`); // "song.wav" -> "song.musicxml"
     setSuccess(true);
   }
 
@@ -87,8 +94,10 @@ export default function App() {
 
       />
 
-       {/* show the finished PDF (mock mode uses the bundled test PDF) */}
-       {success && data && <PdfDownload data={data}/>}
+       {/* show the finished PDF (mock mode uses the bundled test PDF),
+           or a MusicXML download if the server couldn't make a PDF */}
+       {success && data && isPdf && <PdfDownload data={data}/>}
+       {success && data && !isPdf && <MusicXmlDownload data={data} fileName={xmlName}/>}
 
     </main>
   );

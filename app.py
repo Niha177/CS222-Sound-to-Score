@@ -6,7 +6,7 @@ import subprocess
 from flask import Flask, jsonify, request, send_file
 from flask_cors import CORS
 from huggingface_hub import hf_hub_download
-from music21 import converter
+from music21 import converter, note, stream
 import soundfile as sf
 import torch
 import pretty_midi
@@ -75,6 +75,24 @@ def _find_mscore():
             return str(candidate)
 
     return None
+
+
+def pad_parts(score):
+    """Give every part the same number of measures.
+
+    YourMT3 can add a short extra part (e.g. a stray bass note). MuseScore
+    crashes on scores whose parts have different lengths, so fill the short
+    ones with whole-measure rests.
+    """
+    parts = list(score.parts)
+    longest = max(len(part.getElementsByClass(stream.Measure)) for part in parts)
+    for part in parts:
+        measures = part.getElementsByClass(stream.Measure)
+        measure_length = measures[-1].barDuration.quarterLength
+        for number in range(len(measures) + 1, longest + 1):
+            measure = stream.Measure(number=number)
+            measure.append(note.Rest(quarterLength=measure_length))
+            part.append(measure)
 
 
 def convert_to_pdf(musicxml_path):
@@ -156,15 +174,26 @@ def convert():
 
     # MIDI -> sheet music -> PDF
     sheet_music_path = f"{SHEET_MUSIC_DIRECTORY}/{name}.musicxml"
-    score = converter.parse(midi_path)
+    # Snap timings to a 16th-note grid. The default grid also allows triplets,
+    # which produces broken tuplets (e.g. 12:11) that crash MuseScore.
+    score = converter.parse(midi_path, quarterLengthDivisors=(4,))
+    pad_parts(score)
     score.metadata.title = name  # title = audio filename without extension
     score.write("musicxml", fp=sheet_music_path)
 
     try:
         pdf_path = convert_to_pdf(sheet_music_path)
-    except (OSError, subprocess.CalledProcessError, RuntimeError) as error:
-        app.logger.exception("Could not render %s as PDF", sheet_music_path)
-        return jsonify({"error": f"PDF conversion failed: {error}"}), 500
+    except (OSError, subprocess.CalledProcessError, RuntimeError):
+        # No PDF (e.g. MuseScore isn't installed): send the MusicXML instead so
+        # the user can still open it in a notation app. The frontend checks the
+        # Content-Type to tell the two apart.
+        app.logger.exception("Could not render %s as PDF; sending MusicXML", sheet_music_path)
+        return send_file(
+            os.path.abspath(sheet_music_path),
+            mimetype="application/vnd.recordare.musicxml+xml",
+            as_attachment=True,
+            download_name=f"{name}.musicxml",
+        )
 
     return send_file(
         pdf_path,
