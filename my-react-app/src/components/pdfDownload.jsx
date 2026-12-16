@@ -1,0 +1,45 @@
+export default function PdfDownload({data}) {
+
+    return(
+
+        <div style={{ width: "100%", maxWidth: "900px" }}>
+
+      <h1>Download Your Score</h1>
+
+
+      <a
+        href={data}
+        download="sheet-music.pdf"
+        style={{
+          display: "inline-block",
+          padding: "10px 16px",
+          marginBottom: "16px",
+          borderRadius: "8px",
+          background: "#4f46e5",
+          color: "#ffffff",
+          textDecoration: "none",
+        }}
+      >
+        Download Music PDF
+      </a>
+
+      <iframe
+        src={data}
+        title="Sheet music preview"
+        style={{
+          width: "100%",
+          height: "80vh",
+          border: "1px solid #e2e8f0",
+          borderRadius: "8px",
+        }}
+      />
+
+    </div>
+
+
+    )
+
+}
+
+
+

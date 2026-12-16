@@ -1,0 +1,9 @@
+# Downloaded YourMT3+ model checkpoint (~518 MB); it is fetched automatically
+# on the first conversion or supplied through YOURMT3_CHECKPOINT_PATH.
+/models/
+/.hf-cache/
+/.mt3_checkpoints/
+
+# Python bytecode caches
+__pycache__/
+*.pyc
